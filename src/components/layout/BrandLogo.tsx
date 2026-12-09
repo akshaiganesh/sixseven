@@ -20,10 +20,10 @@ export function BrandLogo({ tone = "dark" }: BrandLogoProps) {
       <Image
         src={src}
         alt="SIX7"
-        width={96}
-        height={32}
+        width={120}
+        height={38}
         priority
-        className="h-6 w-auto object-contain md:h-7"
+        className="h-7 w-auto object-contain md:h-8"
       />
     </Link>
   );

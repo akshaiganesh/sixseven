@@ -9,8 +9,8 @@ interface ProductGridProps {
 export function ProductGrid({ products, onResetFilters }: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center border border-border bg-surface-subtle px-6 py-16 text-center">
-        <p className="text-[15px] font-medium text-ink">
+      <div className="flex flex-col items-center justify-center rounded-[8px] border border-border bg-surface-subtle px-6 py-16 text-center">
+        <p className="text-[15px] font-semibold text-ink">
           No sneakers match your current filters.
         </p>
         <p className="mt-1 text-[13px] text-ink-muted">
@@ -28,7 +28,7 @@ export function ProductGrid({ products, onResetFilters }: ProductGridProps) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 xl:grid-cols-4 xl:gap-x-5">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 lg:gap-x-5">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

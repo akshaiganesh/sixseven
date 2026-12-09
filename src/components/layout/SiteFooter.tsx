@@ -6,20 +6,20 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-dark text-white">
       <Container>
-        <div className="grid grid-cols-1 gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
+        <div className="grid grid-cols-1 gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-14">
           <div className="space-y-4">
             <BrandLogo tone="light" />
-            <p className="max-w-xs text-[14px] leading-relaxed text-dark-muted">
-              Curated sneaker retail store. Browse pairs and order directly on
-              WhatsApp.
+            <p className="max-w-xs text-[13.5px] leading-relaxed text-dark-muted">
+              Curated sneaker boutique. Browse pairs and send order enquiries
+              directly via WhatsApp.
             </p>
           </div>
 
           <div>
-            <h2 className="text-[13px] font-semibold uppercase tracking-wider text-white">
-              Catalogue
+            <h2 className="text-[12px] font-bold uppercase tracking-wider text-white">
+              Brands
             </h2>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-dark-muted">
+            <ul className="mt-4 space-y-2 text-[13.5px] text-dark-muted">
               <li>
                 <Link
                   href="/sneakers"
@@ -30,12 +30,52 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/sneakers?sort=newest"
+                  href="/sneakers?brand=Nike"
                   className="transition-colors duration-150 hover:text-white"
                 >
-                  New Arrivals
+                  Nike
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/sneakers?brand=Jordan"
+                  className="transition-colors duration-150 hover:text-white"
+                >
+                  Jordan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/sneakers?brand=Adidas"
+                  className="transition-colors duration-150 hover:text-white"
+                >
+                  Adidas
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/sneakers?brand=New%20Balance"
+                  className="transition-colors duration-150 hover:text-white"
+                >
+                  New Balance
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/sneakers?brand=ASICS"
+                  className="transition-colors duration-150 hover:text-white"
+                >
+                  ASICS
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-[12px] font-bold uppercase tracking-wider text-white">
+              Store
+            </h2>
+            <ul className="mt-4 space-y-2 text-[13.5px] text-dark-muted">
               <li>
                 <Link
                   href="/collections"
@@ -44,14 +84,14 @@ export function SiteFooter() {
                   Collections
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="text-[13px] font-semibold uppercase tracking-wider text-white">
-              Store
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-dark-muted">
+              <li>
+                <Link
+                  href="/cart"
+                  className="transition-colors duration-150 hover:text-white"
+                >
+                  Your Cart
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/about"
@@ -80,18 +120,18 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-[13px] font-semibold uppercase tracking-wider text-white">
+            <h2 className="text-[12px] font-bold uppercase tracking-wider text-white">
               Ordering
             </h2>
-            <p className="mt-4 text-[14px] leading-relaxed text-dark-muted">
-              Direct WhatsApp ordering and sizing support will be linked once
-              store contact details are finalized.
+            <p className="mt-4 text-[13.5px] leading-relaxed text-dark-muted">
+              Order enquiries are prepared for WhatsApp. Store phone number
+              configuration is pending final owner setup.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 py-6 text-[12px] text-dark-muted sm:flex-row sm:items-center">
-          <p>© 2026 SIX7. All rights reserved.</p>
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 py-5 text-[12px] text-dark-muted sm:flex-row sm:items-center">
+          <p>© 2026 SIX7. Development Demo Preview.</p>
           <a
             href="#main-content"
             className="transition-colors duration-150 hover:text-white"

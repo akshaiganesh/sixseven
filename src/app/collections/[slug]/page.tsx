@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getCollectionBySlug, DEMO_COLLECTIONS } from "@/data/demo-sneakers";
+import { DEMO_COLLECTIONS, getCollectionBySlug } from "@/data/demo-sneakers";
 import { CatalogueShell } from "@/components/catalogue/CatalogueShell";
 
 export function generateStaticParams() {
@@ -26,9 +26,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function CollectionDetailPage({
+async function CollectionContent({
   params,
-}: CollectionDetailPageProps) {
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const collection = getCollectionBySlug(slug);
 
@@ -37,6 +39,18 @@ export default async function CollectionDetailPage({
   }
 
   return (
+    <CatalogueShell
+      title={collection.title}
+      description={collection.description}
+      collectionSlug={collection.slug}
+    />
+  );
+}
+
+export default function CollectionDetailPage({
+  params,
+}: CollectionDetailPageProps) {
+  return (
     <Suspense
       fallback={
         <div className="mx-auto max-w-[1440px] px-4 py-12 text-[14px] text-ink-muted sm:px-6 xl:px-8">
@@ -44,12 +58,7 @@ export default async function CollectionDetailPage({
         </div>
       }
     >
-      <CatalogueShell
-        title={collection.title}
-        description={collection.description}
-        breadcrumbLabel={collection.title}
-        collectionSlug={collection.slug}
-      />
+      <CollectionContent params={params} />
     </Suspense>
   );
 }

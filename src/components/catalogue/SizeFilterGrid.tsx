@@ -12,7 +12,7 @@ export function SizeFilterGrid({
   onToggleSize,
 }: SizeFilterGridProps) {
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-4 gap-1.5">
       {ALL_UK_SIZES.map((size) => {
         const isSelected = selectedSizes.includes(size);
         return (
@@ -21,13 +21,13 @@ export function SizeFilterGrid({
             type="button"
             onClick={() => onToggleSize(size)}
             aria-pressed={isSelected}
-            className={`h-9 rounded-[4px] border text-[12px] font-medium tabular-nums transition-colors duration-150 ${
+            className={`h-8 rounded-[5px] border text-[12px] font-semibold tabular-nums transition-colors duration-150 ${
               isSelected
                 ? "border-ink bg-ink text-white"
                 : "border-border-strong bg-bg text-ink hover:border-ink"
             }`}
           >
-            UK {size}
+            {size}
           </button>
         );
       })}

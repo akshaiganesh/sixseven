@@ -4,7 +4,8 @@ import { CatalogueShell } from "@/components/catalogue/CatalogueShell";
 
 export const metadata: Metadata = {
   title: "All Sneakers — SIX7",
-  description: "Browse the SIX7 sneaker catalogue by brand, category, size, and price.",
+  description:
+    "Browse the SIX7 sneaker catalogue by brand, UK size, price, and colour.",
 };
 
 export default function SneakersPage() {
@@ -16,11 +17,7 @@ export default function SneakersPage() {
         </div>
       }
     >
-      <CatalogueShell
-        title="All Sneakers"
-        description="Browse footwear by brand, category, UK size, and price range."
-        breadcrumbLabel="Sneakers"
-      />
+      <CatalogueShell title="All Sneakers" />
     </Suspense>
   );
 }
