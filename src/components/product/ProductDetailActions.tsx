@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Heart, ShoppingBag } from "lucide-react";
+import { Heart } from "lucide-react";
 import { ALL_UK_SIZES, type SneakerProduct } from "@/data/demo-sneakers";
 import { useStore } from "@/context/StoreContext";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { animateFlyToCart } from "@/components/cart/flyToCart";
 
 interface ProductDetailActionsProps {
   product: SneakerProduct;
@@ -17,7 +18,10 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
     ? 8
     : (product.sizesUk[0] ?? 8);
   const [selectedSize, setSelectedSize] = useState<number>(defaultSize);
-  const [addedJustNow, setAddedJustNow] = useState(false);
+  const [atcAdded, setAtcAdded] = useState(false);
+
+  const atcButtonRef = useRef<HTMLButtonElement | null>(null);
+  const atcTimerRef = useRef<number | null>(null);
 
   const router = useRouter();
   const {
@@ -25,10 +29,20 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
     isWishlisted,
     toggleWishlist,
     addToCart,
+    openCartDrawer,
+    triggerCartBump,
     prepareWhatsAppEnquiry,
   } = useStore();
 
   const wishlisted = hydrated && isWishlisted(product.slug);
+
+  useEffect(() => {
+    return () => {
+      if (atcTimerRef.current !== null) {
+        window.clearTimeout(atcTimerRef.current);
+      }
+    };
+  }, []);
 
   function handleWhatsAppOrder() {
     prepareWhatsAppEnquiry([
@@ -45,7 +59,20 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
 
   function handleAddToCart() {
     addToCart(product.slug, selectedSize, 1);
-    setAddedJustNow(true);
+
+    if (atcTimerRef.current !== null) {
+      window.clearTimeout(atcTimerRef.current);
+    }
+    setAtcAdded(true);
+    atcTimerRef.current = window.setTimeout(() => {
+      setAtcAdded(false);
+      atcTimerRef.current = null;
+    }, 2010);
+
+    animateFlyToCart(atcButtonRef.current, () => {
+      triggerCartBump();
+      openCartDrawer();
+    });
   }
 
   return (
@@ -69,7 +96,7 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
                 disabled={!isAvailable}
                 onClick={() => {
                   setSelectedSize(size);
-                  setAddedJustNow(false);
+                  setAtcAdded(false);
                 }}
                 aria-pressed={isSelected}
                 className={`h-10 rounded-[6px] border text-[13px] font-bold tabular-nums transition-colors duration-150 ${
@@ -89,11 +116,67 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
 
       <div className="mt-6 space-y-2.5">
         <button
+          ref={atcButtonRef}
+          type="button"
+          onClick={handleAddToCart}
+          className={`atc-button relative flex h-12 w-full items-center justify-center overflow-hidden rounded-[6px] bg-dark px-6 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-150 hover:bg-black/75 ${
+            atcAdded ? "atc-added" : ""
+          }`}
+        >
+          <span className="atc-text-default inline-flex items-center justify-center gap-2">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-[18px] w-[18px] shrink-0"
+            >
+              <path
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.5"
+                d="M16.608 9.421V6.906H3.392v8.016c0 .567.224 1.112.624 1.513.4.402.941.627 1.506.627H8.63M8.818 3h2.333c.618 0 1.212.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.344c0-.622.246-1.218.683-1.658A2.33 2.33 0 0 1 8.82 3"
+              />
+              <path
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="1.5"
+                d="M14.608 12.563v5m2.5-2.5h-5"
+              />
+            </svg>
+            <span>ADD TO CART · UK {selectedSize}</span>
+          </span>
+
+          <span aria-hidden="true" className="atc-text-added">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-[18px] w-[18px] shrink-0"
+            >
+              <path
+                d="M4.75439 10.7485L7.68601 14.5888C7.79288 14.7288 7.84632 14.7988 7.91174 14.8242C7.96907 14.8466 8.03262 14.8469 8.09022 14.8253C8.15596 14.8007 8.21026 14.7314 8.31886 14.5927L15.2475 5.74658"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>ADDED</span>
+          </span>
+        </button>
+
+        <button
           type="button"
           onClick={handleWhatsAppOrder}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-dark px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:bg-[#1F1F1F]"
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-[6px] border border-border-strong bg-bg px-6 text-[12.5px] font-bold uppercase tracking-[0.04em] text-ink transition-colors duration-150 hover:border-ink"
         >
-          <WhatsAppIcon className="h-[18px] w-[18px]" />
+          <WhatsAppIcon className="h-[17px] w-[17px]" />
           <span>ORDER ON WHATSAPP</span>
         </button>
 
@@ -101,7 +184,7 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           type="button"
           onClick={() => toggleWishlist(product.slug)}
           aria-pressed={wishlisted}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-border-strong bg-bg px-6 text-[12.5px] font-bold uppercase tracking-[0.04em] text-ink transition-colors duration-150 hover:border-ink"
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-[6px] border border-border-strong bg-bg px-6 text-[12.5px] font-bold uppercase tracking-[0.04em] text-ink transition-colors duration-150 hover:border-ink"
         >
           <Heart
             className={`h-4 w-4 ${
@@ -112,25 +195,7 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           <span>{wishlisted ? "SAVED IN WISHLIST" : "ADD TO WISHLIST"}</span>
         </button>
 
-        <div className="flex items-center justify-between pt-1">
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink underline underline-offset-4 hover:text-ink-muted"
-          >
-            {addedJustNow ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
-                <span>Added UK {selectedSize} to Cart</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Add UK {selectedSize} to Cart</span>
-              </>
-            )}
-          </button>
-
+        <div className="flex items-center justify-end pt-1">
           <Link
             href="/cart"
             className="text-[12.5px] font-semibold text-ink-muted transition-colors duration-150 hover:text-ink"

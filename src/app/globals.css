@@ -93,4 +93,109 @@ body {
   html {
     scroll-behavior: auto;
   }
+
+  .atc-button.atc-added .atc-text-default,
+  .atc-button.atc-added .atc-text-added,
+  .cart-bubble--animating,
+  .cart-bubble--animating .cart-bubble__text,
+  .cart-drawer-panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dankies Skateboards exact Add-to-Cart, cart-bubble & drawer keyframes */
+@keyframes atc-slide-out {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-1em);
+    opacity: 0;
+  }
+}
+
+@keyframes atc-slide-in {
+  0% {
+    transform: translateY(0.5em);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes cart-bubble-grow {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cart-bubble-slide-in {
+  0% {
+    transform: translateY(-1em);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes cart-drawer-slide-in {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.atc-button.atc-added .atc-text-default {
+  animation: atc-slide-out 0.125s ease-in-out forwards;
+}
+
+.atc-button .atc-text-added {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.atc-button.atc-added .atc-text-added {
+  animation: atc-slide-in 0.125s ease-in-out forwards;
+}
+
+.cart-bubble--animating {
+  animation: cart-bubble-grow 0.125s ease-in-out;
+}
+
+.cart-bubble--animating .cart-bubble__text {
+  display: inline-block;
+  animation: cart-bubble-slide-in 0.125s ease-in-out;
+}
+
+.cart-drawer-panel {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  animation: cart-drawer-slide-in 0.125s ease-in-out forwards;
+}
+
+.cart-drawer-backdrop {
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: brightness(0.75);
+  -webkit-backdrop-filter: brightness(0.75);
 }

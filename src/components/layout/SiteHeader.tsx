@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, ShoppingCart, X } from "lucide-react";
@@ -32,10 +32,18 @@ const ALL_MOBILE_ITEMS = [
 ];
 
 export function SiteHeader() {
-  const { hydrated, totalCartCount } = useStore();
+  const { hydrated, totalCartCount, cartBumpSeq } = useStore();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [badgeAnimating, setBadgeAnimating] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    if (cartBumpSeq === 0) return;
+    setBadgeAnimating(true);
+    const timer = window.setTimeout(() => setBadgeAnimating(false), 220);
+    return () => window.clearTimeout(timer);
+  }, [cartBumpSeq]);
 
   function handleSearchSubmit(event: FormEvent) {
     event.preventDefault();
@@ -107,13 +115,20 @@ export function SiteHeader() {
 
             <Link
               href="/cart"
+              data-cart-icon="true"
               aria-label={`Your cart${hydrated && totalCartCount > 0 ? `, ${totalCartCount} items` : ""}`}
               className="relative inline-flex h-9 w-9 items-center justify-center rounded-[4px] text-ink transition-colors duration-150 hover:bg-surface-subtle"
             >
               <ShoppingCart className="h-[18px] w-[18px]" aria-hidden="true" />
               {hydrated && totalCartCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-dark px-1 text-[10px] font-bold leading-none text-white tabular-nums">
-                  {totalCartCount}
+                <span
+                  className={`absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center overflow-hidden rounded-full bg-dark px-1 text-[10px] font-bold leading-none text-white tabular-nums ${
+                    badgeAnimating ? "cart-bubble--animating" : ""
+                  }`}
+                >
+                  <span key={cartBumpSeq} className="cart-bubble__text">
+                    {totalCartCount}
+                  </span>
                 </span>
               )}
             </Link>

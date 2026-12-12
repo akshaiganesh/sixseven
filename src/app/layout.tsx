@@ -3,6 +3,7 @@ import { Archivo, Geist_Mono, Inter } from "next/font/google";
 import { StoreProvider } from "@/context/StoreContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { CartDrawer } from "@/components/cart/CartDrawer";
 import "./globals.css";
 
 const inter = Inter({
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <CartDrawer />
         </StoreProvider>
       </body>
     </html>

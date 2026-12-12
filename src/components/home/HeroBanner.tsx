@@ -163,7 +163,7 @@ export function HeroBanner() {
 
         <Link
           href="/sneakers"
-          className="pointer-events-auto mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-[8px] border border-white/20 bg-[#0a0a0a]/90 px-6 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white backdrop-blur-sm transition-colors duration-150 hover:bg-white hover:text-[#0a0a0a]"
+          className="pointer-events-auto mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-7 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#e8ebf7] shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-200 hover:bg-white/[0.14] hover:text-white focus-visible:outline-2 focus-visible:outline-white"
         >
           <span>SHOP SNEAKERS</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

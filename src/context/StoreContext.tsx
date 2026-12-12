@@ -49,6 +49,11 @@ interface StoreContextValue {
   subtotalInr: number;
   wishlistSlugs: string[];
   lastEnquiry: WhatsAppEnquiry | null;
+  cartDrawerOpen: boolean;
+  openCartDrawer: () => void;
+  closeCartDrawer: () => void;
+  cartBumpSeq: number;
+  triggerCartBump: () => void;
   addToCart: (slug: string, sizeUk: number, quantity?: number) => void;
   updateQuantity: (slug: string, sizeUk: number, quantity: number) => void;
   removeFromCart: (slug: string, sizeUk: number) => void;
@@ -101,6 +106,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [wishlistSlugs, setWishlistSlugs] = useState<string[]>([]);
   const [lastEnquiry, setLastEnquiry] = useState<WhatsAppEnquiry | null>(null);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
+  const [cartBumpSeq, setCartBumpSeq] = useState(0);
+
+  const openCartDrawer = useCallback(() => setCartDrawerOpen(true), []);
+  const closeCartDrawer = useCallback(() => setCartDrawerOpen(false), []);
+  const triggerCartBump = useCallback(
+    () => setCartBumpSeq((prev) => prev + 1),
+    [],
+  );
 
   useEffect(() => {
     try {
@@ -278,6 +292,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     subtotalInr,
     wishlistSlugs,
     lastEnquiry,
+    cartDrawerOpen,
+    openCartDrawer,
+    closeCartDrawer,
+    cartBumpSeq,
+    triggerCartBump,
     addToCart,
     updateQuantity,
     removeFromCart,
