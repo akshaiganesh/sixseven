@@ -1,4 +1,5 @@
 export type SpeciesKey =
+  | "dragons"
   | "moths"
   | "rabbits"
   | "turtles"
@@ -14,6 +15,12 @@ export interface SpeciesMeta {
 }
 
 export const SPECIES_LIST: SpeciesMeta[] = [
+  {
+    key: "dragons",
+    label: "Dragon",
+    dotRgb: "rgb(238,18,22)",
+    trailRgb: [238, 18, 22],
+  },
   {
     key: "moths",
     label: "Moth",
@@ -167,6 +174,27 @@ interface SpeciesConfig {
 }
 
 const CONFIGS: Record<SpeciesKey, SpeciesConfig> = {
+  dragons: {
+    scale: 1.75,
+    area: 92000,
+    speed: 78,
+    detail: 1.45,
+    density: 1.15,
+    courseDeg: 38,
+    sway: 0.06,
+    spread: 0.08,
+    farthest: 0.3,
+    farBias: 1.35,
+    grip: 3.2,
+    separation: 540,
+    fog: 0.52,
+    shimmer: 0.45,
+    sparkle: 0.18,
+    trail: 2.1,
+    trailFade: 0.38,
+    extent: 0.72,
+    trailColor: [238, 18, 22],
+  },
   moths: {
     scale: 1.0,
     area: 48000,
@@ -326,6 +354,135 @@ function rgbStr(r: number, g: number, b: number, a = 1): string {
   const gg = clamp(Math.round(g), 0, 255);
   const bb = clamp(Math.round(b), 0, 255);
   return a >= 0.999 ? `rgb(${rr},${gg},${bb})` : `rgba(${rr},${gg},${bb},${a.toFixed(2)})`;
+}
+
+function chromeBandSample(
+  nx: number,
+  ny: number,
+  simTime: number,
+  light = 1,
+): ShapeSample {
+  const env = Math.sin(ny * 6.2 + nx * 3.4 - simTime * 1.8);
+  if (env > 0.56) {
+    return {
+      r: 248 * light,
+      g: 250 * light,
+      b: 255 * light,
+      kind: "light",
+      glyphs: "*+#",
+    };
+  }
+  if (env < -0.48) {
+    return {
+      r: 38 * light,
+      g: 42 * light,
+      b: 54 * light,
+      kind: "dark",
+      glyphs: "=#%",
+    };
+  }
+  return {
+    r: (196 + 38 * env) * light,
+    g: (202 + 38 * env) * light,
+    b: (218 + 34 * env) * light,
+    kind: "shine",
+  };
+}
+
+function dragonWave(u: number, phase: number): number {
+  return (
+    0.072 *
+    Math.sin(u * 8.5 - phase) *
+    (1 - 0.35 * clamp((u + 0.1) / 0.48, 0, 1))
+  );
+}
+
+function sampleDragon(
+  u: number,
+  v: number,
+  animal: Animal,
+  simTime: number,
+): ShapeSample | false {
+  const w = dragonWave(u, animal.phase);
+  const dv = v - w;
+  const absDv = Math.abs(dv);
+
+  // Angular Y2K dragon head (u in [0.20, 0.38])
+  if (u >= 0.2 && u <= 0.38) {
+    const hs = (u - 0.2) / 0.18;
+    const hwHead = 0.074 * (1 - 0.64 * hs);
+    if (absDv <= hwHead) {
+      if (absDv > hwHead * 0.76 || hs > 0.82) {
+        return { r: 235, g: 18, b: 20, kind: "bright", glyphs: "*#+" };
+      }
+      return chromeBandSample(hs * 2 - 1, dv / Math.max(0.01, hwHead), simTime);
+    }
+  }
+
+  // Tribal spear / spade tail-blade (u in [-0.58, -0.45])
+  if (u >= -0.58 && u <= -0.45) {
+    const ts = (u + 0.58) / 0.13;
+    const flareHw = 0.072 * Math.sin(ts * Math.PI);
+    if (absDv <= flareHw) {
+      if (absDv < flareHw * 0.52) {
+        return { r: 238, g: 18, b: 20, kind: "bright", glyphs: "*#@" };
+      }
+      return { r: 246, g: 248, b: 255, kind: "light", glyphs: "<>*" };
+    }
+  }
+
+  // Serpentine armored body (u in [-0.50, 0.22])
+  if (u >= -0.5 && u <= 0.22) {
+    const taper = clamp((-0.04 - u) / 0.46, 0, 1);
+    const hwBody = 0.065 * (1 - 0.68 * taper);
+    if (absDv <= hwBody) {
+      if (absDv <= 0.019) {
+        return { r: 238, g: 18, b: 20, kind: "bright", glyphs: "+*#" };
+      }
+      return chromeBandSample(u * 4.5, dv / Math.max(0.01, hwBody), simTime);
+    }
+  }
+
+  // Swept Y2K tribal chrome wing-blades (absDv > 0.055)
+  const flap = 0.56 + 0.44 * (0.5 + 0.5 * Math.cos(animal.phase * 0.85));
+  const light = 0.78 + 0.22 * flap;
+  const maxSpan = 0.055 + 0.48 * flap;
+  if (absDv >= 0.055 && absDv <= maxSpan) {
+    const s = (absDv - 0.055) / (0.48 * flap);
+    const lead = 0.17 - 0.13 * s - 0.17 * s * s;
+    const arch = Math.abs(Math.sin(s * Math.PI * 3));
+    const trail = -0.11 - 0.15 * s + 0.085 * (1 - arch);
+
+    // Negative-space Y2K tribal slash cutout
+    if (s > 0.22 && s < 0.64 && Math.abs(u - (lead - 0.088)) < 0.017) {
+      return false;
+    }
+
+    if (u <= lead && u >= trail) {
+      if (u > lead - 0.032) {
+        return {
+          r: 248 * light,
+          g: 250 * light,
+          b: 255 * light,
+          kind: "light",
+          glyphs: "*+/",
+        };
+      }
+      if (Math.abs(u - (lead - 0.056)) < 0.024 || s > 0.84) {
+        return {
+          r: 236 * light,
+          g: 16 * light,
+          b: 18 * light,
+          kind: "bright",
+          glyphs: "*#+",
+        };
+      }
+      const chordPos = (u - trail) / Math.max(0.02, lead - trail);
+      return chromeBandSample(s * 2 - 1, chordPos * 2 - 1, simTime, light);
+    }
+  }
+
+  return false;
 }
 
 // Polar wing helper for Moth
@@ -821,7 +978,7 @@ export class AsciiHeroController {
   private bgCanvas: HTMLCanvasElement;
   private bgCtx: CanvasRenderingContext2D;
 
-  private species: SpeciesKey = "moths";
+  private species: SpeciesKey = "dragons";
   private animals: Animal[] = [];
   private pellets: Pellet[] = [];
   private snow: SnowParticle[] = [];
@@ -849,7 +1006,7 @@ export class AsciiHeroController {
   private intersectObs: IntersectionObserver | null = null;
   private motionMq: MediaQueryList | null = null;
 
-  constructor(canvas: HTMLCanvasElement, initialSpecies: SpeciesKey = "moths") {
+  constructor(canvas: HTMLCanvasElement, initialSpecies: SpeciesKey = "dragons") {
     this.canvas = canvas;
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) throw new Error("2D canvas context unavailable");
@@ -1006,6 +1163,11 @@ export class AsciiHeroController {
         a.vx += Math.cos(a.heading) * kick;
         a.vy += Math.sin(a.heading) * kick;
         a.startleTimer = 0.8;
+      } else if (this.species === "dragons") {
+        const kick = 360 * k * a.depth;
+        a.vx += Math.cos(angle) * kick;
+        a.vy += Math.sin(angle) * kick;
+        a.startleTimer = 0.85 + 0.5 * k;
       } else {
         const kick = (this.species === "moths" ? 420 : 320) * k * a.depth;
         a.vx += Math.cos(angle) * kick;
@@ -1090,11 +1252,14 @@ export class AsciiHeroController {
   }
 
   private syncSnow() {
-    if (this.species !== "squid") {
+    if (this.species !== "squid" && this.species !== "dragons") {
       this.snow = [];
       return;
     }
-    const target = clamp(Math.round((this.cssW * this.cssH) / 6000), 20, 220);
+    const target =
+      this.species === "dragons"
+        ? clamp(Math.round((this.cssW * this.cssH) / 14000), 12, 95)
+        : clamp(Math.round((this.cssW * this.cssH) / 6000), 20, 220);
     while (this.snow.length < target) {
       this.snow.push({
         x: Math.random() * this.cssW,
@@ -1102,7 +1267,7 @@ export class AsciiHeroController {
         vy: 3 + Math.random() * 9,
         phase: Math.random() * Math.PI * 2,
         depth: 0.25 + Math.random() * 0.75,
-        star: Math.random() < 0.08,
+        star: Math.random() < (this.species === "dragons" ? 0.38 : 0.08),
       });
     }
     if (this.snow.length > target) {
@@ -1326,8 +1491,8 @@ export class AsciiHeroController {
       this.pellets = alive;
     }
 
-    // Update marine snow (Squid)
-    if (this.species === "squid" && this.snow.length > 0) {
+    // Update marine snow (Squid) & Y2K star glints (Dragon)
+    if ((this.species === "squid" || this.species === "dragons") && this.snow.length > 0) {
       for (const p of this.snow) {
         p.y += p.vy * dt;
         p.x += Math.sin(this.simTime * 0.9 + p.phase) * 4 * dt;
@@ -1350,7 +1515,37 @@ export class AsciiHeroController {
       if (a.startleTimer > 0) a.startleTimer = Math.max(0, a.startleTimer - dt);
 
       // Species motion
-      if (this.species === "moths") {
+      if (this.species === "dragons") {
+        a.phase += dt * 3.6 * a.pace * (a.startleTimer > 0 ? 1.45 : 1);
+        const dragonAim = aim + 0.16 * Math.sin(a.phase * 0.45 + a.id);
+        const spdMult = a.startleTimer > 0 ? 1.75 : 1.0;
+        const tvx = Math.cos(dragonAim) * cruise * spdMult;
+        const tvy = Math.sin(dragonAim) * cruise * spdMult;
+        a.vx += (tvx - a.vx) * cfg.grip * dt;
+        a.vy += (tvy - a.vy) * cfg.grip * dt;
+
+        // Crimson sparks shed from serpentine tail tip
+        const twU = -0.55;
+        const twV = dragonWave(twU, a.phase);
+        const cosH = Math.cos(a.heading);
+        const sinH = Math.sin(a.heading);
+        if (Math.random() < 0.6) {
+          this.shedTrailAt(
+            a.x + (twU * cosH - twV * sinH) * a.span,
+            a.y + (twU * sinH + twV * cosH) * a.span,
+            0.22 * cfg.trail * a.depth,
+          );
+        }
+        // Startled flame-spark bursts ahead of jaws
+        if (a.startleTimer > 0 && Math.random() < 0.75) {
+          const jv = dragonWave(0.38, a.phase);
+          this.shedTrailAt(
+            a.x + (0.44 * cosH - jv * sinH) * a.span,
+            a.y + (0.44 * sinH + jv * cosH) * a.span,
+            0.38 * cfg.trail * a.depth,
+          );
+        }
+      } else if (this.species === "moths") {
         if (a.glideTimer > 0) {
           a.glideTimer -= dt;
           a.glide = Math.min(1, a.glide + dt * 6);
@@ -1656,8 +1851,29 @@ export class AsciiHeroController {
       }
     }
 
-    // Draw Squid marine snow (crimson stars + silver flecks)
-    if (this.species === "squid" && this.snow.length > 0) {
+    // Draw Squid marine snow & Y2K Dragon 4-point chrome/crimson star glints
+    if (this.species === "dragons" && this.snow.length > 0) {
+      for (const p of this.snow) {
+        const cx = Math.floor(p.x / this.cw);
+        const cy = Math.floor(p.y / this.ch);
+        if (cx < 0 || cx >= this.cols || cy < 0 || cy >= this.rows) continue;
+        const pulse = 0.5 + 0.5 * Math.sin(this.simTime * 3.1 + p.phase);
+        const fogGlint = (1 - p.depth) * 0.55;
+        const baseR = p.star ? 238 : 244;
+        const baseG = p.star ? 26 : 248;
+        const baseB = p.star ? 26 : 255;
+        const sr = mix(baseR * (0.45 + 0.55 * pulse), BG_R, fogGlint);
+        const sg = mix(baseG * (0.45 + 0.55 * pulse), BG_G, fogGlint);
+        const sb = mix(baseB * (0.45 + 0.55 * pulse), BG_B, fogGlint);
+        ctx.fillStyle = rgbStr(sr, sg, sb);
+        const glintChar = pulse > 0.78 ? (p.star ? "+" : "*") : ".";
+        ctx.fillText(
+          glintChar,
+          cx * this.cw + this.cw * 0.5,
+          cy * this.ch + this.ch * 0.5 + 1,
+        );
+      }
+    } else if (this.species === "squid" && this.snow.length > 0) {
       for (const p of this.snow) {
         const cx = Math.floor(p.x / this.cw);
         const cy = Math.floor(p.y / this.ch);
@@ -1757,6 +1973,7 @@ export class AsciiHeroController {
       };
 
       const sampleAt = (u: number, v: number): ShapeSample | false => {
+        if (this.species === "dragons") return sampleDragon(u, v, a, this.simTime);
         if (this.species === "moths") return sampleMoth(u, v, a);
         if (this.species === "rabbits") return sampleRabbit(u, v, a, air, stretch);
         if (this.species === "turtles") return sampleTurtle(u, v, a);
@@ -1939,7 +2156,25 @@ export class AsciiHeroController {
       const lines: LineSeg[] = [];
       const spots: Spot[] = [];
 
-      if (this.species === "moths" && span > 65) {
+      if (this.species === "dragons") {
+        const wHornBase = dragonWave(0.23, a.phase);
+        const wHornTip = dragonWave(0.08, a.phase);
+        const wSnout = dragonWave(0.34, a.phase);
+        const wEye = dragonWave(0.27, a.phase);
+        const wSway = 0.022 * Math.sin(a.phase);
+        lines.push(
+          // Swept mirror-chrome horns
+          { u0: 0.23, v0: wHornBase + 0.044, u1: 0.08, v1: wHornTip + 0.135, r: 244, g: 248, b: 255, endGlyph: "^" },
+          { u0: 0.23, v0: wHornBase - 0.044, u1: 0.08, v1: wHornTip - 0.135, r: 244, g: 248, b: 255, endGlyph: "^" },
+          // Flowing crimson whiskers
+          { u0: 0.34, v0: wSnout + 0.028, u1: 0.46, v1: wSnout + 0.105 + wSway, r: 238, g: 22, b: 22, endGlyph: "~" },
+          { u0: 0.34, v0: wSnout - 0.028, u1: 0.46, v1: wSnout - 0.105 - wSway, r: 238, g: 22, b: 22, endGlyph: "~" },
+        );
+        spots.push(
+          { u: 0.27, v: wEye + 0.042, fill: [238, 18, 18], glyphColor: [255, 242, 242], glyph: "●" },
+          { u: 0.27, v: wEye - 0.042, fill: [238, 18, 18], glyphColor: [255, 242, 242], glyph: "●" },
+        );
+      } else if (this.species === "moths" && span > 65) {
         lines.push(
           { u0: 0.17, v0: 0.014, u1: 0.36, v1: 0.13, r: 212, g: 216, b: 226 },
           { u0: 0.17, v0: -0.014, u1: 0.36, v1: -0.13, r: 212, g: 216, b: 226 },

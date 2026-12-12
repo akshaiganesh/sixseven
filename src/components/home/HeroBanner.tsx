@@ -21,7 +21,7 @@ export function HeroBanner() {
   const groupRef = useRef<HTMLDivElement | null>(null);
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const [species, setSpecies] = useState<SpeciesKey>("moths");
+  const [species, setSpecies] = useState<SpeciesKey>("dragons");
   const [thumbStyle, setThumbStyle] = useState<{
     left: number;
     top: number;
@@ -45,7 +45,7 @@ export function HeroBanner() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctrl = new AsciiHeroController(canvas, "moths");
+    const ctrl = new AsciiHeroController(canvas, "dragons");
     controllerRef.current = ctrl;
     ctrl.init();
 
@@ -102,7 +102,7 @@ export function HeroBanner() {
           role="radiogroup"
           aria-label="Hero artwork"
           onKeyDown={handleKeyDown}
-          className="pointer-events-auto relative inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[22px] border border-white/15 bg-white/[0.06] p-1 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md min-[760px]:rounded-full"
+          className="pointer-events-auto relative inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[22px] border border-white/15 bg-white/[0.06] p-1 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md min-[920px]:rounded-full"
         >
           {thumbStyle.ready && (
             <span
