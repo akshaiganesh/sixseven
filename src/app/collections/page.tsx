@@ -5,8 +5,8 @@ import { Container } from "@/components/ui/Container";
 import { DEMO_COLLECTIONS } from "@/data/demo-sneakers";
 
 export const metadata: Metadata = {
-  title: "Collections — SIX7",
-  description: "Explore curated sneaker collections at SIX7.",
+  title: "Collections — CHIC KICKS",
+  description: "Explore curated sneaker collections at CHIC KICKS.",
 };
 
 export default function CollectionsPage() {

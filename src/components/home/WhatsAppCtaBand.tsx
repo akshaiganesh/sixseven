@@ -19,8 +19,8 @@ export function WhatsAppCtaBand() {
             </h2>
             <p className="text-[15px] leading-relaxed text-ink-muted">
               Browse the catalogue, select your preferred size, and send an
-              enquiry directly to the SIX7 team to confirm availability and
-              delivery.
+              enquiry directly to the CHIC KICKS team to confirm availability
+              and delivery.
             </p>
           </div>
 

@@ -57,8 +57,8 @@ export function EditorialSection() {
 
             <p className="max-w-[420px] text-[13.5px] leading-[1.6] text-ink-muted">
               Sneakers are more than just shoes — they’re culture, style and
-              everyday uniform. From timeless classics to new-age drops, SIX7
-              brings you a curated selection of the world’s most iconic
+              everyday uniform. From timeless classics to new-age drops, CHIC
+              KICKS brings you a curated selection of the world’s most iconic
               sneakers.
             </p>
           </div>

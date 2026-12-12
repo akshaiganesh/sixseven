@@ -37,7 +37,7 @@
   --color-border-strong: var(--color-border-strong);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-heading), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
 }
 
 html {
@@ -59,7 +59,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Custom crimson price range slider matching SIX7 catalogue reference */
+/* Custom crimson price range slider matching catalogue reference */
 .six7-price-slider {
   -webkit-appearance: none;
   appearance: none;

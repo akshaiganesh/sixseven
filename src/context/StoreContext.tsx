@@ -58,9 +58,9 @@ interface StoreContextValue {
   prepareWhatsAppEnquiry: (items: EnquiryItem[]) => WhatsAppEnquiry;
 }
 
-const CART_STORAGE_KEY = "six7_cart_v1";
-const WISHLIST_STORAGE_KEY = "six7_wishlist_v1";
-const ENQUIRY_STORAGE_KEY = "six7_enquiry_v1";
+const CART_STORAGE_KEY = "chickicks_cart_v1";
+const WISHLIST_STORAGE_KEY = "chickicks_wishlist_v1";
+const ENQUIRY_STORAGE_KEY = "chickicks_enquiry_v1";
 
 const INITIAL_DEMO_CART: CartItem[] = [
   { slug: "air-jordan-1-chicago", sizeUk: 8, quantity: 1 },
@@ -89,7 +89,7 @@ export function buildWhatsAppMessage(items: EnquiryItem[]): string {
     0,
   );
   return [
-    "Hello SIX7, I would like to enquire about ordering:",
+    "Hello CHIC KICKS, I would like to enquire about ordering:",
     ...lines,
     `Estimated Total: ${formatInrPrice(total)}`,
     "(Note: Demo website preview enquiry)",

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Archivo, Chakra_Petch, Inter } from "next/font/google";
+import { Archivo, Geist_Mono, Inter } from "next/font/google";
 import { StoreProvider } from "@/context/StoreContext";
-import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "./globals.css";
@@ -17,19 +16,19 @@ const archivo = Archivo({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["700", "800", "900"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const chakraPetch = Chakra_Petch({
-  variable: "--font-display",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["700"],
-  style: ["italic"],
+  weight: ["600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "SIX7 — Sneaker Boutique",
+  title: "CHIC KICKS — Sneaker Boutique",
   description:
     "Curated sneaker retail store. Browse collections and order directly on WhatsApp.",
 };
@@ -38,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${archivo.variable} ${chakraPetch.variable} h-full`}
+      className={`${inter.variable} ${archivo.variable} ${geistMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-bg text-ink">
         <StoreProvider>
@@ -48,7 +47,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <AnnouncementBar />
           <SiteHeader />
           <main id="main-content" className="flex-1">
             {children}

@@ -26,10 +26,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getSneakerBySlug(slug);
   if (!product) {
-    return { title: "Sneaker Not Found — SIX7" };
+    return { title: "Sneaker Not Found — CHIC KICKS" };
   }
   return {
-    title: `${product.name} — SIX7`,
+    title: `${product.name} — CHIC KICKS`,
     description: `${product.brand} ${product.name} (${product.colourway}).`,
   };
 }

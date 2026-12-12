@@ -97,7 +97,7 @@ export function SiteFooter() {
                   href="/about"
                   className="transition-colors duration-150 hover:text-white"
                 >
-                  About SIX7
+                  About CHIC KICKS
                 </Link>
               </li>
               <li>
@@ -131,7 +131,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 py-5 text-[12px] text-dark-muted sm:flex-row sm:items-center">
-          <p>© 2026 SIX7. Development Demo Preview.</p>
+          <p>© 2026 CHIC KICKS. Development Demo Preview.</p>
           <a
             href="#main-content"
             className="transition-colors duration-150 hover:text-white"

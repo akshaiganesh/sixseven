@@ -3,7 +3,7 @@ import { DetailAccordion } from "@/components/product/DetailAccordion";
 
 const FAQ_ITEMS = [
   {
-    title: "How does ordering on SIX7 work?",
+    title: "How does ordering on CHIC KICKS work?",
     content:
       "Browse the sneaker catalogue, select your preferred UK size on the product page, and tap the WhatsApp order button to confirm availability and delivery directly with our team.",
     defaultOpen: true,

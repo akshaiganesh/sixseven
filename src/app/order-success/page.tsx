@@ -10,7 +10,7 @@ export default function OrderSuccessPage() {
   const { lastEnquiry } = useStore();
 
   const fallbackMessage =
-    "Hello SIX7, I would like to enquire about ordering sneakers from your boutique.";
+    "Hello CHIC KICKS, I would like to enquire about ordering sneakers from your boutique.";
   const message = lastEnquiry?.message ?? fallbackMessage;
   const whatsAppHref = getWhatsAppHref(message);
 

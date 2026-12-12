@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
-  title: "About — SIX7",
-  description: "About the SIX7 sneaker boutique.",
+  title: "About — CHIC KICKS",
+  description: "About the CHIC KICKS sneaker boutique.",
 };
 
 export default function AboutPage() {
@@ -25,11 +25,11 @@ export default function AboutPage() {
 
         <div className="mt-4 max-w-2xl space-y-6">
           <h1 className="text-[26px] font-semibold tracking-tight text-ink md:text-[32px]">
-            About SIX7
+            About CHIC KICKS
           </h1>
           <p className="text-[15px] leading-relaxed text-ink-muted">
-            SIX7 is a sneaker retail store built around a clean, product-first
-            catalogue and direct WhatsApp ordering.
+            CHIC KICKS is a sneaker retail store built around a clean,
+            product-first catalogue and direct WhatsApp ordering.
           </p>
           <p className="text-[15px] leading-relaxed text-ink-muted">
             Store history, physical location details, and brand background will

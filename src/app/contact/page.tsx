@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
-  title: "Contact — SIX7",
-  description: "Contact SIX7 for sneaker sizing and WhatsApp ordering.",
+  title: "Contact — CHIC KICKS",
+  description: "Contact CHIC KICKS for sneaker sizing and WhatsApp ordering.",
 };
 
 export default function ContactPage() {
@@ -25,7 +25,7 @@ export default function ContactPage() {
 
         <div className="mt-4 max-w-2xl space-y-6">
           <h1 className="text-[26px] font-semibold tracking-tight text-ink md:text-[32px]">
-            Contact SIX7
+            Contact CHIC KICKS
           </h1>
           <p className="text-[15px] leading-relaxed text-ink-muted">
             Orders and size enquiries are handled directly via WhatsApp.
@@ -36,10 +36,10 @@ export default function ContactPage() {
               WhatsApp Business Number Pending
             </h2>
             <p className="text-[14px] leading-relaxed text-ink-muted">
-              The official SIX7 WhatsApp phone number, store email, operating
-              hours, and social links have not yet been supplied by the store
-              owner. Once configured, direct WhatsApp order links will activate
-              across all product pages.
+              The official CHIC KICKS WhatsApp phone number, store email,
+              operating hours, and social links have not yet been supplied by
+              the store owner. Once configured, direct WhatsApp order links
+              will activate across all product pages.
             </p>
           </div>
         </div>

@@ -18,10 +18,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const collection = getCollectionBySlug(slug);
   if (!collection) {
-    return { title: "Collection Not Found — SIX7" };
+    return { title: "Collection Not Found — CHIC KICKS" };
   }
   return {
-    title: `${collection.title} — SIX7`,
+    title: `${collection.title} — CHIC KICKS`,
     description: collection.description,
   };
 }

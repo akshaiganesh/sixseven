@@ -3,7 +3,7 @@
  *
  * This file contains temporary placeholder sneaker entries for frontend
  * layout, filtering, sorting, cart, and WhatsApp enquiry testing.
- * These entries do NOT represent actual SIX7 store inventory or live stock.
+ * These entries do NOT represent actual CHIC KICKS store inventory or live stock.
  * Replace this module with real store inventory / Supabase queries later.
  */
 

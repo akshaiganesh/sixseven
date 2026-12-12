@@ -35,7 +35,7 @@ export function SneakerShowcaseSection({
               {title}
             </h2>
             <p className="mt-1 text-[12px] text-ink-subtle">
-              Development demo entries — not live SIX7 store inventory.
+              Development demo entries — not live CHIC KICKS store inventory.
             </p>
           </div>
 

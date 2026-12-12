@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
-  title: "Shipping and Returns — SIX7",
-  description: "SIX7 store shipping, QC verification, and return policies.",
+  title: "Shipping and Returns — CHIC KICKS",
+  description: "CHIC KICKS store shipping, QC verification, and return policies.",
 };
 
 export default function PoliciesPage() {
