@@ -83,7 +83,7 @@ export function HeroBanner() {
   return (
     <section
       aria-label="CHIC KICKS Featured ASCII Hero"
-      className="relative h-[calc(100svh-57px)] min-h-[480px] w-full overflow-hidden bg-[#050507] md:h-[calc(100svh-65px)]"
+      className="relative h-[calc(100svh-57px)] min-h-[480px] w-full overflow-hidden bg-[#06070c] md:h-[calc(100svh-65px)]"
     >
       {/* Procedural ASCII glyph canvas */}
       <canvas
@@ -153,7 +153,7 @@ export function HeroBanner() {
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 pt-12 text-center sm:pt-0">
         <div
           aria-label="CHICKICKS"
-          className="inline-flex items-start font-heading text-[44px] font-black italic uppercase leading-none tracking-[-0.045em] text-[#f2f4fc] [text-shadow:0_0_8px_#050507,0_0_28px_#050507] sm:text-[68px] md:text-[84px]"
+          className="inline-flex items-start font-heading text-[44px] font-black italic uppercase leading-none tracking-[-0.045em] text-[#f2f4fc] [text-shadow:0_0_8px_#06070c,0_0_28px_#06070c] sm:text-[68px] md:text-[84px]"
         >
           <span className="inline-block scale-x-[1.06]">CHICKICKS</span>
           <span className="ml-1.5 text-[14px] font-bold not-italic leading-none tracking-normal sm:text-[18px]">
