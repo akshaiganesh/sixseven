@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f1;
-  --color-surface-subtle: #f7f7f5;
-  --color-card: #f4f4f4;
-  --color-stage: #efeff0;
-  --color-ink: #0a0a0a;
-  --color-ink-muted: #525252;
-  --color-ink-subtle: #737373;
-  --color-accent: #e10502;
-  --color-accent-hover: #c80402;
+  --color-bg: #efefef;
+  --color-surface: #e5e5e5;
+  --color-surface-subtle: #f7f7f7;
+  --color-card: #ffffff;
+  --color-stage: #ffffff;
+  --color-ink: #000000;
+  --color-ink-muted: #4a4a4a;
+  --color-ink-subtle: #6b6b6b;
+  --color-accent: #000000;
+  --color-accent-hover: #262626;
   --color-lime: #effb0a;
-  --color-dark: #0a0a0a;
+  --color-dark: #000000;
   --color-dark-muted: #a3a3a3;
-  --color-border: #efefef;
-  --color-border-strong: #d4d4d4;
-  --color-ring: #0a0a0a;
+  --color-border: #d8d8d8;
+  --color-border-strong: #565656;
+  --color-ring: #000000;
 }
 
 @theme inline {
@@ -59,11 +59,11 @@ body {
   outline-offset: 2px;
 }
 
-/* Custom crimson price range slider matching catalogue reference */
+/* Monochrome price range slider */
 .six7-price-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
+  height: 3px;
   border-radius: 9999px;
   outline: none;
   cursor: pointer;
@@ -72,39 +72,85 @@ body {
 .six7-price-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 4px solid #e10502;
+  border: 3.5px solid #000000;
   cursor: pointer;
 }
 
 .six7-price-slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 4px solid #e10502;
+  border: 3.5px solid #000000;
   cursor: pointer;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Native View Transitions & editorial entrance motion */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 
-  .atc-button.atc-added .atc-text-default,
-  .atc-button.atc-added .atc-text-added,
-  .cart-bubble--animating,
-  .cart-bubble--animating .cart-bubble__text,
-  .cart-drawer-panel {
-    animation: none !important;
-    transition: none !important;
+  ::view-transition-old(root) {
+    animation: vt-fade-out 0.125s ease-in-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-fade-in 0.14s ease-in-out both;
   }
 }
 
-/* Dankies Skateboards exact Add-to-Cart, cart-bubble & drawer keyframes */
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes editorial-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-fade-up {
+  animation: editorial-fade-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.editorial-marquee-track {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+/* Dankies Skateboards Add-to-Cart, cart-bubble & drawer keyframes */
 @keyframes atc-slide-out {
   0% {
     transform: translateY(0);
@@ -159,6 +205,15 @@ body {
   }
 }
 
+@keyframes cart-drawer-slide-out {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 .atc-button.atc-added .atc-text-default {
   animation: atc-slide-out 0.125s ease-in-out forwards;
 }
@@ -191,11 +246,38 @@ body {
   background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
-  animation: cart-drawer-slide-in 0.125s ease-in-out forwards;
+  animation: cart-drawer-slide-in 0.14s ease-in-out forwards;
+}
+
+.cart-drawer-panel--closing {
+  animation: cart-drawer-slide-out 0.14s ease-in-out forwards;
 }
 
 .cart-drawer-backdrop {
   background: rgba(0, 0, 0, 0.28);
   backdrop-filter: brightness(0.75);
   -webkit-backdrop-filter: brightness(0.75);
+  transition: opacity 0.14s ease-in-out;
+}
+
+.cart-drawer-backdrop--closing {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .editorial-fade-up,
+  .editorial-marquee-track,
+  .atc-button.atc-added .atc-text-default,
+  .atc-button.atc-added .atc-text-added,
+  .cart-bubble--animating,
+  .cart-bubble--animating .cart-bubble__text,
+  .cart-drawer-panel,
+  .cart-drawer-panel--closing {
+    animation: none !important;
+    transition: none !important;
+  }
 }

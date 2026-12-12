@@ -1,36 +1,52 @@
 import type { SneakerProduct } from "@/data/demo-sneakers";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 
+export type GridDensity = "default" | "overview";
+
 interface ProductGridProps {
   products: SneakerProduct[];
   onResetFilters: () => void;
+  density?: GridDensity;
 }
 
-export function ProductGrid({ products, onResetFilters }: ProductGridProps) {
+export function ProductGrid({
+  products,
+  onResetFilters,
+  density = "default",
+}: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-[8px] border border-border bg-surface-subtle px-6 py-16 text-center">
-        <p className="text-[15px] font-semibold text-ink">
-          No sneakers match your current filters.
+      <div className="flex flex-col items-center justify-center border border-black/15 bg-card px-6 py-16 text-center">
+        <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-ink">
+          NO SNEAKERS MATCH YOUR CURRENT FILTERS.
         </p>
-        <p className="mt-1 text-[13px] text-ink-muted">
+        <p className="mt-1.5 text-[12.5px] text-ink-muted">
           Try clearing one or more filters or adjusting your search query.
         </p>
         <button
           type="button"
           onClick={onResetFilters}
-          className="mt-5 h-10 rounded-[6px] border border-ink bg-bg px-5 text-[13px] font-semibold text-ink transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="mt-5 h-9 rounded-[4px] border border-ink bg-bg px-5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition-colors duration-150 hover:bg-dark hover:text-white"
         >
-          Reset Filters
+          RESET FILTERS
         </button>
       </div>
     );
   }
 
+  const gridClass =
+    density === "overview"
+      ? "grid grid-cols-3 gap-x-[5px] gap-y-5 sm:grid-cols-4 lg:grid-cols-6"
+      : "grid grid-cols-2 gap-x-[6px] gap-y-8 md:grid-cols-3";
+
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 lg:gap-x-5">
+    <div className={gridClass}>
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+        <ProductCard
+          key={product.id}
+          product={product}
+          compact={density === "overview"}
+        />
       ))}
     </div>
   );

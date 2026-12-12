@@ -35,45 +35,47 @@ export default function CartPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[680px] px-4 py-10 md:py-14">
+    <div className="editorial-fade-up mx-auto w-full max-w-[700px] px-4 py-10 md:py-14">
       <div className="flex items-center gap-3">
         <Link
-          href="/sneakers"
-          aria-label="Back to catalogue"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] text-ink transition-colors duration-150 hover:bg-surface-subtle"
+          href="/shop"
+          aria-label="Back to shop directory"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-black/15 bg-white text-ink transition-colors duration-150 hover:border-ink"
         >
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <h1 className="font-heading text-[26px] font-extrabold tracking-[-0.02em] text-ink md:text-[32px]">
-          Your Cart ({hydrated ? totalCartCount : 0})
+        <h1 className="font-heading text-[24px] font-black uppercase tracking-[-0.02em] text-ink md:text-[30px]">
+          YOUR CART ({hydrated ? totalCartCount : 0})
         </h1>
       </div>
 
-      <p className="mt-2 text-[12px] text-ink-subtle">
-        Development preview cart — items use demo sneaker entries and route to a
-        WhatsApp order enquiry.
+      <p className="mt-2.5 text-[11px] uppercase tracking-[0.06em] text-ink-subtle">
+        DEVELOPMENT PREVIEW CART — ITEMS USE DEMO SNEAKER ENTRIES AND ROUTE TO A
+        WHATSAPP ORDER ENQUIRY.
       </p>
 
       {!hydrated ? (
-        <div className="mt-8 border-t border-border py-12 text-[14px] text-ink-muted">
+        <div className="mt-8 border-t border-black/15 py-12 text-[13px] text-ink-muted">
           Loading cart...
         </div>
       ) : cartLines.length === 0 ? (
-        <div className="mt-8 rounded-[8px] border border-border bg-surface-subtle px-6 py-14 text-center">
-          <p className="text-[16px] font-bold text-ink">Your cart is empty.</p>
-          <p className="mt-1 text-[13.5px] text-ink-muted">
-            Browse the catalogue to add sneakers and select your UK size.
+        <div className="mt-8 border border-black/15 bg-white px-6 py-14 text-center">
+          <p className="text-[14px] font-bold uppercase tracking-[0.06em] text-ink">
+            YOUR CART IS EMPTY.
+          </p>
+          <p className="mt-1.5 text-[12.5px] text-ink-muted">
+            Browse collections to add sneakers and select your UK size.
           </p>
           <Link
-            href="/sneakers"
-            className="mt-6 inline-flex h-11 items-center justify-center rounded-[8px] bg-dark px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:bg-[#1F1F1F]"
+            href="/shop"
+            className="mt-6 inline-flex h-10 items-center justify-center rounded-[5px] bg-dark px-6 text-[11px] font-bold uppercase tracking-[0.08em] text-white transition-colors duration-150 hover:bg-black/80"
           >
-            Continue Shopping
+            CONTINUE SHOPPING
           </Link>
         </div>
       ) : (
         <>
-          <ul className="mt-6 divide-y divide-border border-b border-t border-border">
+          <ul className="mt-6 divide-y divide-black/15 border-b border-t border-black/15">
             {cartLines.map(({ item, product, lineTotalInr }) => (
               <li
                 key={`${item.slug}-${item.sizeUk}`}
@@ -82,25 +84,28 @@ export default function CartPage() {
                 <div className="flex min-w-[200px] flex-1 items-center gap-4">
                   <Link
                     href={`/sneakers/${product.slug}`}
-                    className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[8px] bg-card p-1.5"
+                    className="h-[72px] w-[72px] shrink-0 overflow-hidden border border-black/10 bg-white p-1.5"
                   >
                     <SneakerPlaceholder angle="side" compact />
                   </Link>
                   <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-ink-subtle">
+                      {product.brand}
+                    </p>
                     <Link
                       href={`/sneakers/${product.slug}`}
-                      className="text-[14px] font-bold text-ink hover:underline"
+                      className="text-[12.5px] font-bold uppercase tracking-[0.04em] text-ink hover:underline"
                     >
                       {product.name}
                     </Link>
-                    <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
-                      Size: UK {item.sizeUk}
+                    <p className="mt-0.5 text-[11.5px] uppercase tracking-[0.04em] text-ink-muted tabular-nums">
+                      SIZE: UK {item.sizeUk}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-5 sm:gap-7">
-                  <div className="inline-flex h-8 items-center rounded-[6px] border border-border-strong bg-bg">
+                  <div className="inline-flex h-8 items-center rounded-[4px] border border-black/20 bg-white">
                     <button
                       type="button"
                       onClick={() =>
@@ -111,11 +116,11 @@ export default function CartPage() {
                         )
                       }
                       aria-label={`Decrease quantity for ${product.name}`}
-                      className="inline-flex h-full w-8 items-center justify-center text-ink hover:bg-surface-subtle"
+                      className="inline-flex h-full w-8 items-center justify-center text-ink hover:bg-black/5"
                     >
                       <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
-                    <span className="min-w-7 text-center text-[13px] font-semibold text-ink tabular-nums">
+                    <span className="min-w-7 text-center text-[12px] font-bold text-ink tabular-nums">
                       {item.quantity}
                     </span>
                     <button
@@ -128,13 +133,13 @@ export default function CartPage() {
                         )
                       }
                       aria-label={`Increase quantity for ${product.name}`}
-                      className="inline-flex h-full w-8 items-center justify-center text-ink hover:bg-surface-subtle"
+                      className="inline-flex h-full w-8 items-center justify-center text-ink hover:bg-black/5"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
 
-                  <span className="min-w-[68px] text-right text-[14px] font-extrabold text-ink tabular-nums">
+                  <span className="min-w-[68px] text-right text-[13px] font-bold text-ink tabular-nums">
                     {formatInrPrice(lineTotalInr)}
                   </span>
 
@@ -142,7 +147,7 @@ export default function CartPage() {
                     type="button"
                     onClick={() => removeFromCart(item.slug, item.sizeUk)}
                     aria-label={`Remove ${product.name} from cart`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] text-ink-muted transition-colors duration-150 hover:bg-surface-subtle hover:text-ink"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] text-ink-muted transition-colors duration-150 hover:bg-black/5 hover:text-ink"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -152,34 +157,34 @@ export default function CartPage() {
           </ul>
 
           <div className="mt-6 space-y-3">
-            <div className="flex items-center justify-between text-[14px] text-ink-muted">
-              <span>Subtotal ({totalCartCount} items)</span>
-              <span className="font-semibold text-ink tabular-nums">
+            <div className="flex items-center justify-between text-[12.5px] uppercase tracking-[0.06em] text-ink-muted">
+              <span>SUBTOTAL ({totalCartCount} ITEMS)</span>
+              <span className="font-bold text-ink tabular-nums">
                 {formatInrPrice(subtotalInr)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between border-t border-border pt-4 text-[18px] font-extrabold text-ink">
-              <span>Total</span>
+            <div className="flex items-center justify-between border-t border-black/15 pt-4 text-[16px] font-black uppercase tracking-[0.04em] text-ink">
+              <span>ESTIMATED TOTAL</span>
               <span className="tabular-nums">{formatInrPrice(subtotalInr)}</span>
             </div>
 
             <button
               type="button"
               onClick={handleOrderOnWhatsApp}
-              className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-dark px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:bg-[#1F1F1F]"
+              className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[5px] bg-dark px-6 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors duration-150 hover:bg-black/80"
             >
-              <WhatsAppIcon className="h-[18px] w-[18px]" />
+              <WhatsAppIcon className="h-[17px] w-[17px]" />
               <span>ORDER ON WHATSAPP</span>
             </button>
 
             <div className="pt-2">
               <Link
-                href="/sneakers"
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink hover:text-ink-muted"
+                href="/shop"
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink hover:opacity-60"
               >
                 <span aria-hidden="true">←</span>
-                <span>Continue Shopping</span>
+                <span>CONTINUE SHOPPING</span>
               </Link>
             </div>
           </div>

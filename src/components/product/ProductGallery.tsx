@@ -19,9 +19,14 @@ const GALLERY_ANGLES: { angle: SneakerAngle; label: string }[] = [
 interface ProductGalleryProps {
   slug: string;
   productName: string;
+  inStock: boolean;
 }
 
-export function ProductGallery({ slug, productName }: ProductGalleryProps) {
+export function ProductGallery({
+  slug,
+  productName,
+  inStock,
+}: ProductGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
   const { hydrated, isWishlisted, toggleWishlist } = useStore();
@@ -30,9 +35,9 @@ export function ProductGallery({ slug, productName }: ProductGalleryProps) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[76px_minmax(0,1fr)] xl:grid-cols-[84px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[72px_minmax(0,1fr)] xl:grid-cols-[80px_minmax(0,1fr)]">
         {/* Thumbnail strip: horizontal below on mobile, vertical left on desktop */}
-        <div className="order-2 grid grid-cols-5 gap-2.5 lg:order-1 lg:flex lg:flex-col">
+        <div className="order-2 grid grid-cols-5 gap-2 lg:order-1 lg:flex lg:flex-col">
           {GALLERY_ANGLES.map((item, index) => {
             const isSelected = index === selectedIndex;
             return (
@@ -42,10 +47,10 @@ export function ProductGallery({ slug, productName }: ProductGalleryProps) {
                 onClick={() => setSelectedIndex(index)}
                 aria-label={`View ${item.label}`}
                 aria-pressed={isSelected}
-                className={`aspect-square w-full overflow-hidden rounded-[6px] bg-card p-1.5 transition-colors duration-150 ${
+                className={`aspect-square w-full overflow-hidden rounded-none bg-card p-1.5 transition-colors duration-150 ${
                   isSelected
-                    ? "border-2 border-accent"
-                    : "border border-border hover:border-border-strong"
+                    ? "border-2 border-ink"
+                    : "border border-black/15 hover:border-ink"
                 }`}
               >
                 <SneakerPlaceholder angle={item.angle} compact />
@@ -58,12 +63,18 @@ export function ProductGallery({ slug, productName }: ProductGalleryProps) {
         <div
           role="region"
           aria-label={`${productName} gallery`}
-          className="relative order-1 aspect-square w-full overflow-hidden rounded-[8px] bg-stage lg:order-2"
+          className="relative order-1 aspect-square w-full overflow-hidden rounded-none border border-black/10 bg-stage lg:order-2"
         >
           <SneakerPlaceholder
             angle={active.angle}
             label={`${active.label} · DEMO PLACEHOLDER`}
           />
+
+          {!inStock && (
+            <span className="pointer-events-none absolute left-3.5 top-3.5 border border-black/15 bg-bg px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-border-strong">
+              SOLD OUT
+            </span>
+          )}
 
           <button
             type="button"
@@ -74,13 +85,13 @@ export function ProductGallery({ slug, productName }: ProductGalleryProps) {
                 : `Add ${productName} to wishlist`
             }
             aria-pressed={wishlisted}
-            className="absolute right-3.5 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-white/80"
+            className="absolute right-3.5 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-bg"
           >
             <Heart
-              className={`h-[22px] w-[22px] ${
-                wishlisted ? "fill-accent text-accent" : "text-ink"
+              className={`h-[20px] w-[20px] ${
+                wishlisted ? "fill-black text-black" : "text-ink"
               }`}
-              strokeWidth={1.75}
+              strokeWidth={1.6}
               aria-hidden="true"
             />
           </button>
@@ -89,7 +100,7 @@ export function ProductGallery({ slug, productName }: ProductGalleryProps) {
             type="button"
             onClick={() => setZoomOpen(true)}
             aria-label={`Expand ${productName} view`}
-            className="absolute bottom-3.5 right-3.5 inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-border bg-bg text-ink transition-colors duration-150 hover:border-ink"
+            className="absolute bottom-3.5 right-3.5 inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-black/15 bg-bg text-ink transition-colors duration-150 hover:border-ink hover:bg-dark hover:text-white"
           >
             <Maximize2 className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -102,17 +113,17 @@ export function ProductGallery({ slug, productName }: ProductGalleryProps) {
           aria-modal="true"
           aria-label={`${productName} expanded view`}
           onClick={() => setZoomOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl rounded-[8px] bg-stage p-6"
+            className="relative w-full max-w-xl border border-black/15 bg-stage p-6"
           >
             <button
               type="button"
               onClick={() => setZoomOpen(false)}
               aria-label="Close expanded view"
-              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-border bg-bg text-ink hover:border-ink"
+              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-black/15 bg-bg text-ink hover:border-ink hover:bg-dark hover:text-white"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

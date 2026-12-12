@@ -15,7 +15,11 @@ import {
   type SpeciesKey,
 } from "@/components/home/ascii-hero-engine";
 
-export function HeroBanner() {
+interface HeroBannerProps {
+  onShopClick?: () => void;
+}
+
+export function HeroBanner({ onShopClick }: HeroBannerProps = {}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const controllerRef = useRef<AsciiHeroController | null>(null);
   const groupRef = useRef<HTMLDivElement | null>(null);
@@ -83,7 +87,7 @@ export function HeroBanner() {
   return (
     <section
       aria-label="CHIC KICKS Featured ASCII Hero"
-      className="relative h-[calc(100svh-57px)] min-h-[480px] w-full overflow-hidden bg-[#06070c] md:h-[calc(100svh-65px)]"
+      className="relative h-[calc(100svh-57px)] min-h-[480px] w-full overflow-hidden bg-[#06070c]"
     >
       {/* Procedural ASCII glyph canvas */}
       <canvas
@@ -161,13 +165,27 @@ export function HeroBanner() {
           </span>
         </div>
 
-        <Link
-          href="/sneakers"
-          className="pointer-events-auto mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-7 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#e8ebf7] shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-200 hover:bg-white/[0.14] hover:text-white focus-visible:outline-2 focus-visible:outline-white"
-        >
-          <span>SHOP SNEAKERS</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        {onShopClick ? (
+          <a
+            href="#next-landing"
+            onClick={(e) => {
+              e.preventDefault();
+              onShopClick();
+            }}
+            className="pointer-events-auto mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-7 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#e8ebf7] shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-200 hover:bg-white/[0.14] hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <span>SHOP SNEAKERS</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        ) : (
+          <Link
+            href="/shop"
+            className="pointer-events-auto mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-7 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#e8ebf7] shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-200 hover:bg-white/[0.14] hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <span>SHOP SNEAKERS</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
       </div>
 
       {/* Bottom-left scatter/feed hint */}

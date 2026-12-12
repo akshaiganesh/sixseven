@@ -117,37 +117,41 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem(CART_STORAGE_KEY);
-      if (savedCart === null) {
+    const timer = window.setTimeout(() => {
+      try {
+        const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+        if (savedCart === null) {
+          setCartItems(INITIAL_DEMO_CART);
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(INITIAL_DEMO_CART));
+        } else {
+          const parsed = JSON.parse(savedCart);
+          if (Array.isArray(parsed)) {
+            setCartItems(parsed);
+          }
+        }
+
+        const savedWishlist = localStorage.getItem(WISHLIST_STORAGE_KEY);
+        if (savedWishlist) {
+          const parsed = JSON.parse(savedWishlist);
+          if (Array.isArray(parsed)) {
+            setWishlistSlugs(parsed);
+          }
+        }
+
+        const savedEnquiry = sessionStorage.getItem(ENQUIRY_STORAGE_KEY);
+        if (savedEnquiry) {
+          const parsed = JSON.parse(savedEnquiry);
+          if (parsed && Array.isArray(parsed.items)) {
+            setLastEnquiry(parsed);
+          }
+        }
+      } catch {
         setCartItems(INITIAL_DEMO_CART);
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(INITIAL_DEMO_CART));
-      } else {
-        const parsed = JSON.parse(savedCart);
-        if (Array.isArray(parsed)) {
-          setCartItems(parsed);
-        }
       }
+      setHydrated(true);
+    }, 0);
 
-      const savedWishlist = localStorage.getItem(WISHLIST_STORAGE_KEY);
-      if (savedWishlist) {
-        const parsed = JSON.parse(savedWishlist);
-        if (Array.isArray(parsed)) {
-          setWishlistSlugs(parsed);
-        }
-      }
-
-      const savedEnquiry = sessionStorage.getItem(ENQUIRY_STORAGE_KEY);
-      if (savedEnquiry) {
-        const parsed = JSON.parse(savedEnquiry);
-        if (parsed && Array.isArray(parsed.items)) {
-          setLastEnquiry(parsed);
-        }
-      }
-    } catch {
-      setCartItems(INITIAL_DEMO_CART);
-    }
-    setHydrated(true);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const persistCart = useCallback((next: CartItem[]) => {
