@@ -17,38 +17,38 @@ export const SPECIES_LIST: SpeciesMeta[] = [
   {
     key: "moths",
     label: "Moth",
-    dotRgb: "rgb(232,162,124)",
-    trailRgb: [255, 196, 156],
+    dotRgb: "rgb(225,24,20)",
+    trailRgb: [225, 24, 20],
   },
   {
     key: "rabbits",
     label: "Rabbit",
-    dotRgb: "rgb(248,199,181)",
-    trailRgb: [226, 190, 168],
+    dotRgb: "rgb(222,226,236)",
+    trailRgb: [225, 28, 24],
   },
   {
     key: "turtles",
     label: "Sea turtle",
-    dotRgb: "rgb(109,176,138)",
-    trailRgb: [110, 200, 186],
+    dotRgb: "rgb(174,180,192)",
+    trailRgb: [218, 24, 22],
   },
   {
     key: "squid",
     label: "Squid",
-    dotRgb: "rgb(232,106,160)",
-    trailRgb: [255, 140, 196],
+    dotRgb: "rgb(235,16,20)",
+    trailRgb: [235, 20, 22],
   },
   {
     key: "owls",
     label: "Owl",
-    dotRgb: "rgb(217,195,160)",
-    trailRgb: [236, 212, 170],
+    dotRgb: "rgb(198,202,214)",
+    trailRgb: [225, 24, 20],
   },
   {
     key: "eagles",
     label: "Eagle",
-    dotRgb: "rgb(230,233,242)",
-    trailRgb: [200, 204, 226],
+    dotRgb: "rgb(242,244,250)",
+    trailRgb: [225, 20, 18],
   },
 ];
 
@@ -186,7 +186,7 @@ const CONFIGS: Record<SpeciesKey, SpeciesConfig> = {
     trail: 1.55,
     trailFade: 0.15,
     extent: 0.78,
-    trailColor: [255, 196, 156],
+    trailColor: [225, 24, 20],
   },
   rabbits: {
     scale: 1.15,
@@ -207,7 +207,7 @@ const CONFIGS: Record<SpeciesKey, SpeciesConfig> = {
     trail: 1.2,
     trailFade: 0.35,
     extent: 0.56,
-    trailColor: [226, 190, 168],
+    trailColor: [225, 28, 24],
   },
   turtles: {
     scale: 1.6,
@@ -228,7 +228,7 @@ const CONFIGS: Record<SpeciesKey, SpeciesConfig> = {
     trail: 2.8,
     trailFade: 0.4,
     extent: 0.58,
-    trailColor: [110, 200, 186],
+    trailColor: [218, 24, 22],
   },
   squid: {
     scale: 1.55,
@@ -249,7 +249,7 @@ const CONFIGS: Record<SpeciesKey, SpeciesConfig> = {
     trail: 0.8,
     trailFade: 0.6,
     extent: 0.62,
-    trailColor: [255, 140, 196],
+    trailColor: [235, 20, 22],
   },
   eagles: {
     scale: 1.5,
@@ -267,10 +267,10 @@ const CONFIGS: Record<SpeciesKey, SpeciesConfig> = {
     fog: 0.75,
     shimmer: 0.1,
     sparkle: 0.04,
-    trail: 0.35,
+    trail: 0.65,
     trailFade: 1.1,
     extent: 0.68,
-    trailColor: [200, 204, 226],
+    trailColor: [225, 20, 18],
   },
   owls: {
     scale: 2.0,
@@ -291,13 +291,13 @@ const CONFIGS: Record<SpeciesKey, SpeciesConfig> = {
     trail: 0.6,
     trailFade: 1.2,
     extent: 0.66,
-    trailColor: [236, 212, 170],
+    trailColor: [225, 24, 20],
   },
 };
 
-const BG_R = 6;
-const BG_G = 7;
-const BG_B = 12;
+const BG_R = 5;
+const BG_G = 5;
+const BG_B = 7;
 const RAMP = ".:;+=*%#";
 const SUB_OFFSETS: [number, number][] = [
   [0.5, 0.5],
@@ -369,11 +369,11 @@ function sampleMoth(
   const absV = Math.abs(v);
   // Head disc
   if (Math.hypot(u - 0.15, v) <= 0.04) {
-    return { r: 112, g: 70, b: 50, kind: "fur", glyphs: "%#8" };
+    return { r: 74, g: 78, b: 88, kind: "fur", glyphs: "%#8" };
   }
   // Thorax
   if (u >= -0.04 && u <= 0.11 && absV <= 0.05 * (1 - 0.15 * Math.abs(u - 0.03))) {
-    return { r: 112, g: 70, b: 50, kind: "fur", glyphs: "%#8" };
+    return { r: 74, g: 78, b: 88, kind: "fur", glyphs: "%#8" };
   }
   // Tapered banded abdomen
   if (u >= -0.34 && u < -0.04) {
@@ -382,8 +382,8 @@ function sampleMoth(
     if (absV <= hw) {
       const band = Math.floor(u * 22) % 2 === 0;
       return band
-        ? { r: 70, g: 42, b: 32, kind: "fur", glyphs: "%#8" }
-        : { r: 150, g: 98, b: 72, kind: "fur", glyphs: "%#8" };
+        ? { r: 44, g: 46, b: 54, kind: "fur", glyphs: "%#8" }
+        : { r: 198, g: 18, b: 18, kind: "fur", glyphs: "%#8" };
     }
   }
 
@@ -400,19 +400,19 @@ function sampleMoth(
     if (fw > 0.86) {
       const dot = Math.sin(u * 44) > 0.65;
       return dot
-        ? { r: 252 * light, g: 230 * light, b: 204 * light, kind: "light" }
-        : { r: 84 * light, g: 46 * light, b: 32 * light, kind: "dark" };
+        ? { r: 246 * light, g: 248 * light, b: 254 * light, kind: "light" }
+        : { r: 78 * light, g: 14 * light, b: 18 * light, kind: "dark" };
     }
     if (fw < 0.1) {
-      return { r: 120 * light, g: 72 * light, b: 50 * light, kind: "dark" };
+      return { r: 68 * light, g: 72 * light, b: 82 * light, kind: "dark" };
     }
-    if (Math.abs(fw - 0.5 + 0.04 * Math.sin(u * 18)) < 0.055) {
-      return { r: 150 * light, g: 88 * light, b: 60 * light, kind: "dark" };
+    if (Math.abs(fw - 0.5 + 0.04 * Math.sin(u * 18)) < 0.06) {
+      return { r: 220 * light, g: 18 * light, b: 18 * light, kind: "bright" };
     }
     return {
-      r: (200 + 48 * fw) * light,
-      g: (132 + 46 * fw) * light,
-      b: (96 + 40 * fw) * light,
+      r: (184 + 56 * fw) * light,
+      g: (188 + 56 * fw) * light,
+      b: (200 + 52 * fw) * light,
       kind: "shine",
     };
   }
@@ -420,21 +420,24 @@ function sampleMoth(
   // Hindwing
   const hw = polarWing(u, absV, opening, -0.05, -1.55, -0.3, 0.38, 0.5, 0.55, 0.06);
   if (hw !== null) {
-    // Hindwing eyespot
+    // Hindwing crimson eyespot with dark ring
     const eyeDist = Math.hypot(u + 0.19, absV / Math.max(0.12, opening) - 0.17);
-    if (eyeDist < 0.045) {
-      return { r: 78, g: 42, b: 30, kind: "dark", glyphs: "@" };
+    if (eyeDist < 0.048) {
+      return { r: 225, g: 16, b: 16, kind: "bright", glyphs: "@" };
+    }
+    if (eyeDist < 0.064) {
+      return { r: 44, g: 12, b: 14, kind: "dark" };
     }
     if (hw > 0.86) {
-      return { r: 84 * light, g: 46 * light, b: 32 * light, kind: "dark" };
+      return { r: 84 * light, g: 14 * light, b: 16 * light, kind: "dark" };
     }
     if (hw < 0.12) {
-      return { r: 120 * light, g: 72 * light, b: 50 * light, kind: "dark" };
+      return { r: 68 * light, g: 72 * light, b: 82 * light, kind: "dark" };
     }
     return {
-      r: (192 + 42 * hw) * light,
-      g: (126 + 42 * hw) * light,
-      b: (92 + 36 * hw) * light,
+      r: (168 + 52 * hw) * light,
+      g: (172 + 52 * hw) * light,
+      b: (184 + 48 * hw) * light,
       kind: "shine",
     };
   }
@@ -494,12 +497,12 @@ function sampleRabbit(
       nearEar.s > 0.15 &&
       nearEar.s < 0.85
     ) {
-      return { r: 244, g: 150, b: 156, kind: "light" };
+      return { r: 225, g: 20, b: 20, kind: "bright" };
     }
-    return { r: 248, g: 199, b: 181, kind: "fur", glyphs: "%8" };
+    return { r: 214, g: 218, b: 228, kind: "fur", glyphs: "%8" };
   }
 
-  // Far ear (u 0.105, v -0.11), 18% darker
+  // Far ear (u 0.105, v -0.11), darker steel-silver
   const farEar = distToSegment(
     u,
     v,
@@ -509,20 +512,20 @@ function sampleRabbit(
     -0.11 + ey * earLen * 0.96,
   );
   if (farEar.dist <= 0.032 * (1 - 0.55 * farEar.s)) {
-    return { r: 203, g: 163, b: 148, kind: "fur", glyphs: "%8" };
+    return { r: 144, g: 148, b: 160, kind: "fur", glyphs: "%8" };
   }
 
   // Head ellipse at (0.17, -0.07)
   if (((u - 0.17) / 0.09) ** 2 + ((v + 0.07) / 0.072) ** 2 <= 1) {
     if (u > 0.235 && Math.abs(v + 0.06) < 0.025) {
-      return { r: 248, g: 154, b: 162, kind: "light" };
+      return { r: 232, g: 24, b: 22, kind: "bright" };
     }
-    return { r: 248, g: 199, b: 181, kind: "fur", glyphs: "%8" };
+    return { r: 214, g: 218, b: 228, kind: "fur", glyphs: "%8" };
   }
 
-  // Cotton tail
+  // Chrome-white cotton tail
   if (Math.hypot(u + 0.28 + 0.03 * stretch, v + 0.01) <= 0.048) {
-    return { r: 255, g: 250, b: 246, kind: "light", glyphs: "*@" };
+    return { r: 248, g: 250, b: 255, kind: "light", glyphs: "*@" };
   }
 
   // Body ellipse + haunch circle
@@ -532,9 +535,9 @@ function sampleRabbit(
   const inHaunch = Math.hypot(u + 0.15 + 0.02 * stretch, v - 0.05) <= 0.12;
   if (inBody || inHaunch) {
     if (v > 0.08) {
-      return { r: 206, g: 150, b: 132, kind: "fur", glyphs: "%8" };
+      return { r: 132, g: 136, b: 148, kind: "fur", glyphs: "%8" };
     }
-    return { r: 248, g: 199, b: 181, kind: "fur", glyphs: "%8" };
+    return { r: 214, g: 218, b: 228, kind: "fur", glyphs: "%8" };
   }
 
   // Hind foot ellipse
@@ -543,7 +546,7 @@ function sampleRabbit(
       ((v - (0.145 - 0.02 * air)) / 0.032) ** 2 <=
     1
   ) {
-    return { r: 224, g: 172, b: 154, kind: "fur", glyphs: "%8" };
+    return { r: 172, g: 176, b: 188, kind: "fur", glyphs: "%8" };
   }
 
   return false;
@@ -559,7 +562,7 @@ function sampleTurtle(u: number, v: number, animal: Animal): ShapeSample | false
   if (shellR2 <= 1) {
     const rn = Math.sqrt(shellR2);
     if (rn > 0.83) {
-      return { r: 74, g: 132, b: 100, kind: "dark", glyphs: "=" };
+      return { r: 88, g: 16, b: 18, kind: "dark", glyphs: "=" };
     }
     const vertSeam = Math.abs(Math.abs(shellV) - 0.34) < 0.048;
     const crossSeam =
@@ -567,23 +570,23 @@ function sampleTurtle(u: number, v: number, animal: Animal): ShapeSample | false
         ? Math.abs(((shellU + 1) * 1.7) % 1 - 0.5) < 0.065
         : Math.abs(((shellU + 1) * 1.4) % 1 - 0.5) < 0.065;
     if (vertSeam || crossSeam) {
-      return { r: 40, g: 84, b: 62, kind: "dark", glyphs: "=#" };
+      return { r: 198, g: 18, b: 18, kind: "bright", glyphs: "=#" };
     }
     const mult = 0.86 + 0.32 * (1 - rn);
     return {
-      r: 109 * mult,
-      g: 176 * mult,
-      b: 138 * mult,
+      r: 178 * mult,
+      g: 182 * mult,
+      b: 194 * mult,
       kind: "shine",
     };
   }
 
   // Head ellipse at u = 0.33 & neck
   if (((u - 0.33) / 0.085) ** 2 + (v / 0.07) ** 2 <= 1) {
-    return { r: 142, g: 200, b: 164, kind: "plain" };
+    return { r: 160, g: 164, b: 176, kind: "plain" };
   }
   if (u >= 0.22 && u <= 0.3 && absV <= 0.046) {
-    return { r: 132, g: 192, b: 156, kind: "plain" };
+    return { r: 146, g: 150, b: 162, kind: "plain" };
   }
 
   // Front flippers from (0.12, +/-0.17), length 0.24
@@ -601,8 +604,8 @@ function sampleTurtle(u: number, v: number, animal: Animal): ShapeSample | false
   if (frontSeg.dist <= 0.046 * (1 - 0.65 * frontSeg.s)) {
     const leading = frontSeg.signedPerp < -0.008;
     return leading
-      ? { r: 152, g: 210, b: 174, kind: "light" }
-      : { r: 118, g: 182, b: 146, kind: "plain" };
+      ? { r: 228, g: 232, b: 242, kind: "light" }
+      : { r: 164, g: 168, b: 180, kind: "plain" };
   }
 
   // Rear flippers from (-0.20, +/-0.13), length 0.11
@@ -618,14 +621,14 @@ function sampleTurtle(u: number, v: number, animal: Animal): ShapeSample | false
     0.13 + rdy * 0.11,
   );
   if (rearSeg.dist <= 0.032 * (1 - 0.5 * rearSeg.s)) {
-    return { r: 106, g: 168, b: 134, kind: "plain" };
+    return { r: 144, g: 148, b: 160, kind: "plain" };
   }
 
   // Small tail
   if (u >= -0.35 && u <= -0.28) {
     const t = (-0.28 - u) / 0.07;
     if (absV <= 0.024 * (1 - t)) {
-      return { r: 96, g: 158, b: 124, kind: "dark" };
+      return { r: 84, g: 88, b: 98, kind: "dark" };
     }
   }
 
@@ -648,21 +651,21 @@ function sampleSquid(
       (1 - 0.16 * animal.squeeze) *
       Math.sqrt(Math.max(0, 1 - Math.pow(s, 2.4)));
 
-    // Two soft fins over last 38% of mantle
+    // Two translucent crimson fins over last 38% of mantle
     if (s >= 0.62) {
       const fs = (s - 0.62) / 0.38;
       const finReach = hw + 0.11 * Math.sin(fs * Math.PI);
       if (absV > hw && absV <= finReach) {
-        return { r: 216, g: 98, b: 154, kind: "soft" };
+        return { r: 198, g: 22, b: 24, kind: "soft" };
       }
     }
 
     if (absV <= hw) {
       if (absV > hw * 0.82) {
-        return { r: 255, g: 200, b: 226, kind: "bright", glyphs: ":;" };
+        return { r: 240, g: 244, b: 252, kind: "bright", glyphs: ":;" };
       }
       if (absV < 0.014 && s < 0.88) {
-        return { r: 255, g: 196, b: 224, kind: "bright", glyphs: "|" };
+        return { r: 238, g: 26, b: 24, kind: "bright", glyphs: "|" };
       }
       const chromStep = Math.floor(simTime * 2);
       if (
@@ -672,13 +675,13 @@ function sampleSquid(
           Math.round(v * 30) + chromStep * 97,
         ) < 0.18
       ) {
-        return { r: 150, g: 40, b: 96, kind: "dark", glyphs: "%#" };
+        return { r: 206, g: 16, b: 18, kind: "bright", glyphs: "%#" };
       }
       const shade = 1.08 - 0.2 * (absV / Math.max(0.01, hw));
       return {
-        r: 232 * shade,
-        g: 106 * shade,
-        b: 160 * shade,
+        r: 202 * shade,
+        g: 206 * shade,
+        b: 218 * shade,
         kind: "shine",
       };
     }
@@ -686,7 +689,7 @@ function sampleSquid(
 
   // Head ellipse at u = -0.06
   if (((u + 0.06) / 0.065) ** 2 + (v / 0.072) ** 2 <= 1) {
-    return { r: 224, g: 102, b: 156, kind: "plain" };
+    return { r: 188, g: 192, b: 204, kind: "plain" };
   }
 
   return false;
@@ -698,27 +701,27 @@ function sampleOwl(u: number, v: number, animal: Animal): ShapeSample | false {
   const faceDist = Math.hypot(u - 0.13, v);
   if (faceDist <= 0.1) {
     if (faceDist > 0.082) {
-      return { r: 128, g: 100, b: 70, kind: "dark" };
+      return { r: 104, g: 18, b: 20, kind: "dark" };
     }
     if (Math.hypot(u - 0.18, v) < 0.022) {
-      return { r: 96, g: 76, b: 54, kind: "dark", glyphs: "v" };
+      return { r: 64, g: 68, b: 78, kind: "dark", glyphs: "v" };
     }
-    return { r: 244, g: 232, b: 206, kind: "plain" };
+    return { r: 228, g: 232, b: 240, kind: "plain" };
   }
   // Body ellipse
   const bodyR = (u + 0.06) ** 2 / 0.16 ** 2 + (v / 0.085) ** 2;
   if (bodyR <= 1) {
     const bar = Math.floor((u + 0.25) * 26) % 2 === 0;
     return bar
-      ? { r: 150, g: 118, b: 82, kind: "dark", glyphs: "v" }
-      : { r: 217, g: 195, b: 160, kind: "fur", glyphs: "%8" };
+      ? { r: 176, g: 18, b: 20, kind: "dark", glyphs: "v" }
+      : { r: 198, g: 202, b: 214, kind: "fur", glyphs: "%8" };
   }
   // Barred tail
   if (u >= -0.34 && u <= -0.18 && absV <= 0.065 + (-0.18 - u) * 0.28) {
     const bar = Math.floor(u * 28) % 2 === 0;
     return bar
-      ? { r: 144, g: 112, b: 78, kind: "dark" }
-      : { r: 217, g: 195, b: 160, kind: "plain" };
+      ? { r: 164, g: 18, b: 20, kind: "dark" }
+      : { r: 196, g: 200, b: 212, kind: "plain" };
   }
   // Wings
   const opening = Math.max(
@@ -740,13 +743,13 @@ function sampleOwl(u: number, v: number, animal: Animal): ShapeSample | false {
     if (u <= lead && u >= trail) {
       const chordPos = (u - trail) / Math.max(0.01, lead - trail);
       if (s < 0.45 && chordPos > 0.65) {
-        return { r: 238, g: 220, b: 184, kind: "light" };
+        return { r: 238, g: 242, b: 250, kind: "light" };
       }
       if (Math.floor(s * 10) % 2 === 0 && chordPos < 0.55) {
-        return { r: 150, g: 118, b: 82, kind: "dark" };
+        return { r: 172, g: 18, b: 20, kind: "dark" };
       }
       const shade = 0.85 + 0.15 * chordPos;
-      return { r: 217 * shade, g: 195 * shade, b: 160 * shade, kind: "plain" };
+      return { r: 198 * shade, g: 202 * shade, b: 214 * shade, kind: "plain" };
     }
   }
   return false;
@@ -758,28 +761,28 @@ function sampleEagle(u: number, v: number, animal: Animal): ShapeSample | false 
   const arm = Math.max(0.12, 0.25 + 0.75 * (flap * (1 - animal.glide) + animal.glide));
   const light = 0.82 + 0.18 * arm;
 
-  // Bright white head
+  // Bright chrome head
   if (((u - 0.215) / 0.075) ** 2 + (v / 0.048) ** 2 <= 1) {
-    return { r: 252 * light, g: 252 * light, b: 255 * light, kind: "light" };
+    return { r: 246 * light, g: 248 * light, b: 254 * light, kind: "light" };
   }
-  // Hooked gold beak
+  // Hooked crimson beak
   if (u > 0.27 && u < 0.34 && absV < 0.025 * (1 - (u - 0.27) / 0.08)) {
-    return { r: 240, g: 190, b: 70, kind: "bright", glyphs: "@v" };
+    return { r: 232, g: 22, b: 20, kind: "bright", glyphs: "@v" };
   }
   // Body ellipse
   if ((u / 0.17) ** 2 + (v / 0.062) ** 2 <= 1) {
     const chest = u > 0.02 && Math.floor(u * 26) % 2 === 0;
     return chest
-      ? { r: 132 * light, g: 140 * light, b: 164 * light, kind: "dark", glyphs: "v" }
-      : { r: 236 * light, g: 238 * light, b: 246 * light, kind: "plain" };
+      ? { r: 184 * light, g: 20 * light, b: 22 * light, kind: "dark", glyphs: "v" }
+      : { r: 224 * light, g: 228 * light, b: 238 * light, kind: "plain" };
   }
-  // White fan tail
+  // Chrome-silver fan tail
   if (u <= -0.14 && u >= -0.38) {
     const t = (-0.14 - u) / 0.24;
     const hw = 0.045 + 0.075 * t;
     if (absV <= hw) {
       if (t > 0.88 && Math.sin(v * 60) < -0.3) return false;
-      return { r: 246 * light, g: 248 * light, b: 252 * light, kind: "light" };
+      return { r: 242 * light, g: 244 * light, b: 250 * light, kind: "light" };
     }
   }
   // Wings from body edge 0.05 to 0.54
@@ -801,12 +804,12 @@ function sampleEagle(u: number, v: number, animal: Animal): ShapeSample | false 
     if (uAdj <= lead && uAdj >= trail) {
       const chord = (uAdj - trail) / Math.max(0.01, lead - trail);
       if (s > 0.7) {
-        return { r: 112 * light, g: 120 * light, b: 144 * light, kind: "dark" };
+        return { r: 68 * light, g: 72 * light, b: 84 * light, kind: "dark" };
       }
       if (chord < 0.35) {
-        return { r: 150 * light, g: 158 * light, b: 180 * light, kind: "dark", glyphs: "=#" };
+        return { r: 176 * light, g: 20 * light, b: 22 * light, kind: "dark", glyphs: "=#" };
       }
-      return { r: 236 * light, g: 238 * light, b: 246 * light, kind: "plain" };
+      return { r: 224 * light, g: 228 * light, b: 238 * light, kind: "plain" };
     }
   }
   return false;
@@ -1653,7 +1656,7 @@ export class AsciiHeroController {
       }
     }
 
-    // Draw Squid marine snow
+    // Draw Squid marine snow (crimson stars + silver flecks)
     if (this.species === "squid" && this.snow.length > 0) {
       for (const p of this.snow) {
         const cx = Math.floor(p.x / this.cw);
@@ -1661,9 +1664,12 @@ export class AsciiHeroController {
         if (cx < 0 || cx >= this.cols || cy < 0 || cy >= this.rows) continue;
         const tw = 0.65 + 0.35 * Math.sin(this.simTime * 1.6 + p.phase);
         const fogSnow = (1 - p.depth) * 0.68;
-        const sr = mix(255 * tw, BG_R, fogSnow);
-        const sg = mix(176 * tw, BG_G, fogSnow);
-        const sb = mix(214 * tw, BG_B, fogSnow);
+        const baseR = p.star ? 235 : 192;
+        const baseG = p.star ? 36 : 196;
+        const baseB = p.star ? 34 : 208;
+        const sr = mix(baseR * tw, BG_R, fogSnow);
+        const sg = mix(baseG * tw, BG_G, fogSnow);
+        const sb = mix(baseB * tw, BG_B, fogSnow);
         ctx.fillStyle = rgbStr(sr, sg, sb);
         ctx.fillText(
           p.star ? "*" : ".",
@@ -1673,7 +1679,7 @@ export class AsciiHeroController {
       }
     }
 
-    // Draw Sea turtle food pellets
+    // Draw Sea turtle crimson food pellets
     if (this.species === "turtles" && this.pellets.length > 0) {
       for (const pel of this.pellets) {
         const cx = Math.floor(pel.x / this.cw);
@@ -1681,7 +1687,7 @@ export class AsciiHeroController {
         if (cx < 0 || cx >= this.cols || cy < 0 || cy >= this.rows) continue;
         const lifeFrac = pel.age / pel.maxAge;
         const alpha = lifeFrac > 0.7 ? clamp((1 - lifeFrac) / 0.3, 0, 1) : 1;
-        ctx.fillStyle = rgbStr(190, 226, 150, alpha);
+        ctx.fillStyle = rgbStr(236, 32, 28, alpha);
         ctx.fillText(
           lifeFrac < 0.55 ? "o" : ".",
           cx * this.cw + this.cw * 0.5,
@@ -1801,7 +1807,7 @@ export class AsciiHeroController {
                     0,
                     0.85,
                   );
-                  ctx.fillStyle = rgbStr(255, 170, 214, glowAlpha);
+                  ctx.fillStyle = rgbStr(238, 26, 24, glowAlpha);
                   ctx.fillText(".", pxLeft + this.cw * 0.5, pyTop + this.ch * 0.5 + 1);
                 }
               }
@@ -1869,16 +1875,23 @@ export class AsciiHeroController {
             let glyphSet = centerSample.glyphs ?? RAMP;
 
             if (centerSample.kind === "dark") {
-              gr = fr * 1.7 + 34;
-              gg = fg * 1.7 + 30;
-              gb = fb * 1.7 + 30;
+              gr = fr * 1.7 + 32;
+              gg = fg * 1.7 + 32;
+              gb = fb * 1.7 + 36;
               glyphSet = centerSample.glyphs ?? "#%@";
             } else if (centerSample.kind === "light") {
               glyphSet = centerSample.glyphs ?? "o*";
             } else if (centerSample.kind === "fur") {
-              gr = fr * 1.6 + 44;
-              gg = fg * 1.6 + 40;
-              gb = fb * 1.6 + 36;
+              const furLum = 0.299 * fr + 0.587 * fg + 0.114 * fb;
+              if (furLum >= 155) {
+                gr = fr * 0.44;
+                gg = fg * 0.44;
+                gb = fb * 0.47;
+              } else {
+                gr = fr * 1.6 + 36;
+                gg = fg * 1.6 + 36;
+                gb = fb * 1.6 + 40;
+              }
               glyphSet = centerSample.glyphs ?? "8#@";
             } else if (centerSample.kind === "bright") {
               gr = fr * 1.05 + 50;
@@ -1887,13 +1900,19 @@ export class AsciiHeroController {
               glyphSet = centerSample.glyphs ?? ".:*";
             }
 
-            // Periodic ice-white / cyan sparkle
+            // Periodic chrome-white / crimson sparkle
             const sparkRate =
               centerSample.kind === "shine" ? cfg.sparkle : cfg.sparkle / 3;
             if (hash32(idx, sparkleStep, a.id) < sparkRate) {
-              gr = 238;
-              gg = 248;
-              gb = 255;
+              if (hash32(idx, a.id, sparkleStep + 17) < 0.32) {
+                gr = 255;
+                gg = 46;
+                gb = 42;
+              } else {
+                gr = 248;
+                gg = 250;
+                gb = 255;
+              }
             }
 
             let gChar: string;
@@ -1922,8 +1941,8 @@ export class AsciiHeroController {
 
       if (this.species === "moths" && span > 65) {
         lines.push(
-          { u0: 0.17, v0: 0.014, u1: 0.36, v1: 0.13, r: 214, g: 170, b: 130 },
-          { u0: 0.17, v0: -0.014, u1: 0.36, v1: -0.13, r: 214, g: 170, b: 130 },
+          { u0: 0.17, v0: 0.014, u1: 0.36, v1: 0.13, r: 212, g: 216, b: 226 },
+          { u0: 0.17, v0: -0.014, u1: 0.36, v1: -0.13, r: 212, g: 216, b: 226 },
         );
       } else if (this.species === "rabbits") {
         lines.push({
@@ -1931,46 +1950,46 @@ export class AsciiHeroController {
           v0: 0.1,
           u1: 0.16 + 0.05 * Math.max(0, stretch),
           v1: 0.155 - 0.02 * air,
-          r: 236,
-          g: 186,
-          b: 168,
+          r: 204,
+          g: 208,
+          b: 218,
         });
         spots.push({
           u: 0.2,
           v: -0.09,
-          fill: [252, 236, 228],
-          glyphColor: [24, 16, 16],
+          fill: [225, 18, 18],
+          glyphColor: [255, 238, 238],
           glyph: "●",
         });
       } else if (this.species === "turtles") {
         spots.push(
-          { u: 0.37, v: 0.045, fill: [168, 218, 186], glyphColor: [16, 28, 20], glyph: "●" },
-          { u: 0.37, v: -0.045, fill: [168, 218, 186], glyphColor: [16, 28, 20], glyph: "●" },
+          { u: 0.37, v: 0.045, fill: [225, 22, 20], glyphColor: [18, 6, 6], glyph: "●" },
+          { u: 0.37, v: -0.045, fill: [225, 22, 20], glyphColor: [18, 6, 6], glyph: "●" },
         );
       } else if (this.species === "squid") {
         spots.push(
-          { u: -0.055, v: 0.06, fill: [255, 196, 224], glyphColor: [20, 10, 18], glyph: "●" },
-          { u: -0.055, v: -0.06, fill: [255, 196, 224], glyphColor: [20, 10, 18], glyph: "●" },
+          { u: -0.055, v: 0.06, fill: [232, 22, 20], glyphColor: [18, 6, 8], glyph: "●" },
+          { u: -0.055, v: -0.06, fill: [232, 22, 20], glyphColor: [18, 6, 8], glyph: "●" },
         );
       } else if (this.species === "owls") {
         lines.push(
-          { u0: 0.19, v0: 0.06, u1: 0.26, v1: 0.08, r: 168, g: 136, b: 96, endGlyph: "^" },
-          { u0: 0.19, v0: -0.06, u1: 0.26, v1: -0.08, r: 168, g: 136, b: 96, endGlyph: "^" },
+          { u0: 0.19, v0: 0.06, u1: 0.26, v1: 0.08, r: 212, g: 26, b: 24, endGlyph: "^" },
+          { u0: 0.19, v0: -0.06, u1: 0.26, v1: -0.08, r: 212, g: 26, b: 24, endGlyph: "^" },
         );
         spots.push(
-          { u: 0.135, v: 0.045, fill: [250, 186, 58], glyphColor: [18, 12, 8], glyph: "●" },
-          { u: 0.135, v: -0.045, fill: [250, 186, 58], glyphColor: [18, 12, 8], glyph: "●" },
+          { u: 0.135, v: 0.045, fill: [235, 20, 18], glyphColor: [16, 4, 4], glyph: "●" },
+          { u: 0.135, v: -0.045, fill: [235, 20, 18], glyphColor: [16, 4, 4], glyph: "●" },
         );
       } else if (this.species === "eagles") {
         lines.push(
-          { u0: -0.14, v0: 0.035, u1: -0.24, v1: 0.045, r: 240, g: 190, b: 70 },
-          { u0: -0.14, v0: -0.035, u1: -0.24, v1: -0.045, r: 240, g: 190, b: 70 },
+          { u0: -0.14, v0: 0.035, u1: -0.24, v1: 0.045, r: 225, g: 24, b: 22 },
+          { u0: -0.14, v0: -0.035, u1: -0.24, v1: -0.045, r: 225, g: 24, b: 22 },
         );
         if (span > 90) {
           const ev = Math.max(0.026, this.cw / span);
           spots.push(
-            { u: 0.225, v: ev, fill: [240, 190, 70], glyphColor: [16, 16, 20], glyph: "●" },
-            { u: 0.225, v: -ev, fill: [240, 190, 70], glyphColor: [16, 16, 20], glyph: "●" },
+            { u: 0.225, v: ev, fill: [232, 22, 20], glyphColor: [14, 6, 8], glyph: "●" },
+            { u: 0.225, v: -ev, fill: [232, 22, 20], glyphColor: [14, 6, 8], glyph: "●" },
           );
         }
       }
@@ -2001,9 +2020,9 @@ export class AsciiHeroController {
             const u0 = -0.09 - f0 * armLen;
             const u1 = -0.09 - f1 * armLen;
             const fadeArm = clamp(fog + f0 * 0.42, 0, 1);
-            const ar = mix(232, BG_R, fadeArm);
-            const ag = mix(104, BG_G, fadeArm);
-            const ab = mix(168, BG_B, fadeArm);
+            const ar = mix(196, BG_R, fadeArm);
+            const ag = mix(200, BG_G, fadeArm);
+            const ab = mix(212, BG_B, fadeArm);
             const [wx, wy] = toWorld((u0 + u1) * 0.5, (v0 + v1) * 0.5);
             const cx = Math.floor(wx / this.cw);
             const cy = Math.floor(wy / this.ch);
@@ -2048,9 +2067,9 @@ export class AsciiHeroController {
             const isClub = stepIdx >= 20;
             const fadeT = clamp(fog + (isClub ? 0 : f * 0.35), 0, 1);
             ctx.fillStyle = rgbStr(
-              mix(isClub ? 255 : 232, BG_R, fadeT),
-              mix(isClub ? 160 : 104, BG_G, fadeT),
-              mix(isClub ? 204 : 168, BG_B, fadeT),
+              mix(isClub ? 242 : 184, BG_R, fadeT),
+              mix(isClub ? 26 : 188, BG_G, fadeT),
+              mix(isClub ? 24 : 200, BG_B, fadeT),
             );
             const ch = isClub
               ? stepIdx === 21
