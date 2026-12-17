@@ -1,9 +1,10 @@
-name: Deploy test branch to GitHub Pages
+name: Deploy test-2 branch to GitHub Pages
 
 on:
   push:
     branches:
       - test
+      - test-2
   workflow_dispatch:
 
 permissions:
