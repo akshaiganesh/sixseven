@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { CatalogueShell } from "@/components/catalogue/CatalogueShell";
 
 export const metadata: Metadata = {
-  title: "All Sneakers — CHIC KICKS",
+  title: "All Sneakers — DANKIES",
   description:
-    "Browse the CHIC KICKS sneaker catalogue by brand, UK size, price, and colour.",
+    "Browse the DANKIES multi-brand sneaker catalogue across New Balance, Nike, Converse, Adidas, and Jordan.",
 };
 
 export default function SneakersPage() {

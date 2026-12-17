@@ -4,34 +4,35 @@ import { StoreProvider } from "@/context/StoreContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { QuickViewModal } from "@/components/catalogue/QuickViewModal";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const archivo = Archivo({
-  variable: "--font-heading",
+  variable: "--font-wordmark",
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
-  style: ["normal", "italic"],
+  weight: ["800", "900"],
+  style: ["normal"],
   display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["600"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "CHIC KICKS — Sneaker Boutique",
+  title: "DANKIES — Multi-Brand Sneaker Store",
   description:
-    "Curated sneaker retail store. Browse collections and order directly on WhatsApp.",
+    "Borderless multi-brand sneaker storefront featuring New Balance, Nike, Converse, Adidas, Jordan, and curated footwear.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${archivo.variable} ${geistMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-bg text-ink">
+      <body className="flex min-h-full flex-col bg-bg text-ink">
         <StoreProvider>
           <a
             href="#main-content"
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <SiteFooter />
           <CartDrawer />
+          <QuickViewModal />
         </StoreProvider>
       </body>
     </html>

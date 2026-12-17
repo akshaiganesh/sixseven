@@ -3,15 +3,18 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
-  title: "Contact — CHIC KICKS",
-  description: "Contact CHIC KICKS for sneaker sizing and WhatsApp ordering.",
+  title: "Contact — DANKIES",
+  description: "Contact DANKIES for sneaker sizing and WhatsApp ordering.",
 };
 
 export default function ContactPage() {
   return (
-    <div className="py-8 md:py-12">
+    <div className="bg-bg py-10 md:py-16">
       <Container>
-        <nav aria-label="Breadcrumb" className="text-[12px] text-ink-subtle">
+        <nav
+          aria-label="Breadcrumb"
+          className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle"
+        >
           <ol className="flex items-center gap-2">
             <li>
               <Link href="/" className="hover:text-ink">
@@ -23,24 +26,33 @@ export default function ContactPage() {
           </ol>
         </nav>
 
-        <div className="mt-4 max-w-2xl space-y-6">
-          <h1 className="text-[26px] font-semibold tracking-tight text-ink md:text-[32px]">
-            Contact CHIC KICKS
+        <div className="mt-6 max-w-2xl">
+          <h1 className="text-[32px] font-semibold tracking-[-0.03em] text-ink md:text-[42px]">
+            Contact DANKIES
           </h1>
-          <p className="text-[15px] leading-relaxed text-ink-muted">
-            Orders and size enquiries are handled directly via WhatsApp.
+          <p className="mt-4 text-[15.5px] leading-relaxed text-ink-muted">
+            Orders and UK size enquiries are handled personally over WhatsApp once
+            final store contact details are configured.
           </p>
 
-          <div className="border border-border bg-surface p-6 space-y-3">
-            <h2 className="text-[15px] font-semibold text-ink">
+          <div className="mt-8 bg-[#F6F6F6] p-6">
+            <h2 className="text-[14px] font-semibold text-ink">
               WhatsApp Business Number Pending
             </h2>
-            <p className="text-[14px] leading-relaxed text-ink-muted">
-              The official CHIC KICKS WhatsApp phone number, store email,
-              operating hours, and social links have not yet been supplied by
-              the store owner. Once configured, direct WhatsApp order links
-              will activate across all product pages.
+            <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
+              The official DANKIES WhatsApp phone number, store email, physical
+              address, and operating hours will appear here once supplied by the
+              store owner.
             </p>
+          </div>
+
+          <div className="mt-8">
+            <Link
+              href="/sneakers"
+              className="inline-flex h-11 items-center rounded-full bg-dark px-6 text-[13px] font-semibold text-white hover:bg-accent-hover"
+            >
+              Back to Catalogue
+            </Link>
           </div>
         </div>
       </Container>

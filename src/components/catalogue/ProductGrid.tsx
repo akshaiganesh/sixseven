@@ -1,7 +1,7 @@
 import type { SneakerProduct } from "@/data/demo-sneakers";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 
-export type GridDensity = "default" | "overview";
+export type GridDensity = "3col" | "4col" | "compact";
 
 interface ProductGridProps {
   products: SneakerProduct[];
@@ -12,32 +12,35 @@ interface ProductGridProps {
 export function ProductGrid({
   products,
   onResetFilters,
-  density = "default",
+  density = "3col",
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center border border-black/15 bg-card px-6 py-16 text-center">
-        <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-ink">
-          NO SNEAKERS MATCH YOUR CURRENT FILTERS.
+      <div className="flex flex-col items-center justify-center bg-[#F7F7F7] px-6 py-16 text-center">
+        <p className="text-[16px] font-semibold tracking-[-0.01em] text-ink">
+          No sneakers match your current filters.
         </p>
-        <p className="mt-1.5 text-[12.5px] text-ink-muted">
-          Try clearing one or more filters or adjusting your search query.
+        <p className="mt-1.5 max-w-sm text-[13.5px] text-ink-muted">
+          Try clearing active filters or expanding your price and UK size
+          range.
         </p>
         <button
           type="button"
           onClick={onResetFilters}
-          className="mt-5 h-9 rounded-[4px] border border-ink bg-bg px-5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition-colors duration-150 hover:bg-dark hover:text-white"
+          className="mt-5 h-10 rounded-[5px] bg-dark px-5 text-[12.5px] font-semibold text-white transition-colors hover:bg-accent-hover"
         >
-          RESET FILTERS
+          Reset Filters
         </button>
       </div>
     );
   }
 
   const gridClass =
-    density === "overview"
-      ? "grid grid-cols-3 gap-x-[5px] gap-y-5 sm:grid-cols-4 lg:grid-cols-6"
-      : "grid grid-cols-2 gap-x-[6px] gap-y-8 md:grid-cols-3";
+    density === "compact"
+      ? "grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-5"
+      : density === "4col"
+        ? "grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 xl:grid-cols-4"
+        : "grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:gap-x-5 lg:gap-y-10";
 
   return (
     <div className={gridClass}>
@@ -45,7 +48,7 @@ export function ProductGrid({
         <ProductCard
           key={product.id}
           product={product}
-          compact={density === "overview"}
+          compact={density === "compact"}
         />
       ))}
     </div>

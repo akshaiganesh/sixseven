@@ -21,10 +21,10 @@ export function SizeFilterGrid({
             type="button"
             onClick={() => onToggleSize(size)}
             aria-pressed={isSelected}
-            className={`h-8 rounded-[5px] border text-[12px] font-semibold tabular-nums transition-colors duration-150 ${
+            className={`h-8 rounded-full text-[12px] font-semibold tabular-nums transition-colors duration-150 ${
               isSelected
-                ? "border-ink bg-ink text-white"
-                : "border-border-strong bg-bg text-ink hover:border-ink"
+                ? "bg-ink text-white"
+                : "bg-[#F5F5F5] text-ink hover:bg-[#E7E7E7]"
             }`}
           >
             {size}

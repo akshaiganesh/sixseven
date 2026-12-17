@@ -1,17 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams, type ReadonlyURLSearchParams } from "next/navigation";
+import {
+  useSearchParams,
+  type ReadonlyURLSearchParams,
+} from "next/navigation";
 import {
   ArrowUpDown,
+  Check,
+  Columns3,
+  Columns4,
   Grid3x3,
-  LayoutGrid,
   SlidersHorizontal,
+  X,
 } from "lucide-react";
 import {
   ALL_BRANDS,
   DEMO_SNEAKERS,
+  formatInrPrice,
   type SneakerCategory,
   type SneakerColour,
 } from "@/data/demo-sneakers";
@@ -22,10 +29,20 @@ import {
   type FilterState,
 } from "@/components/catalogue/FilterSidebar";
 import { MobileFilterSheet } from "@/components/catalogue/MobileFilterSheet";
-import { ProductGrid, type GridDensity } from "@/components/catalogue/ProductGrid";
+import {
+  ProductGrid,
+  type GridDensity,
+} from "@/components/catalogue/ProductGrid";
 import { Pagination } from "@/components/catalogue/Pagination";
 
 type SortOption = "newest" | "featured" | "price-asc" | "price-desc";
+
+const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+  { value: "newest", label: "New arrivals" },
+  { value: "featured", label: "Featured" },
+  { value: "price-asc", label: "Price: Low to High" },
+  { value: "price-desc", label: "Price: High to Low" },
+];
 
 const VALID_CATEGORIES: SneakerCategory[] = [
   "basketball",
@@ -57,7 +74,13 @@ function parseCategoryParam(raw: string | null): SneakerCategory[] {
 
 export function CatalogueShell(props: CatalogueShellProps) {
   const searchParams = useSearchParams();
-  return <CatalogueShellInner key={searchParams.toString()} {...props} searchParams={searchParams} />;
+  return (
+    <CatalogueShellInner
+      key={searchParams.toString()}
+      {...props}
+      searchParams={searchParams}
+    />
+  );
 }
 
 interface CatalogueShellInnerProps extends CatalogueShellProps {
@@ -88,9 +111,19 @@ function CatalogueShellInner({
   const [sortBy, setSortBy] = useState<SortOption>(
     (searchParams.get("sort") as SortOption) || "newest",
   );
-  const [density, setDensity] = useState<GridDensity>("default");
+  const [density, setDensity] = useState<GridDensity>("3col");
   const [currentPage, setCurrentPage] = useState(1);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [isMobileSortOpen, setIsMobileSortOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobileSortOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setIsMobileSortOpen(false);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMobileSortOpen]);
 
   const baseProducts = useMemo(() => {
     if (!collectionSlug) return DEMO_SNEAKERS;
@@ -165,7 +198,8 @@ function CatalogueShellInner({
     return sorted;
   }, [baseProducts, filters, sortBy]);
 
-  const itemsPerPage = density === "overview" ? 12 : ITEMS_PER_PAGE;
+  const itemsPerPage =
+    density === "compact" ? 12 : density === "4col" ? 12 : ITEMS_PER_PAGE;
   const totalPages = Math.max(
     1,
     Math.ceil(filteredProducts.length / itemsPerPage),
@@ -265,178 +299,330 @@ function CatalogueShellInner({
   );
 
   return (
-    <div className="editorial-fade-up py-6 md:py-8">
-      <Container>
-        {/* Breadcrumb row adapted from Dankies */}
-        <nav
-          aria-label="Breadcrumb"
-          className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-subtle"
+    <>
+      <div className="pb-20 pt-6 md:pb-16 md:pt-8">
+        <Container>
+          {/* Clean white-first StreetSole header strip */}
+          <div className="pb-6">
+            <nav
+              aria-label="Breadcrumb"
+              className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle"
+            >
+              <ol className="flex flex-wrap items-center gap-2">
+                <li>
+                  <Link href="/" className="hover:text-ink">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href="/shop" className="hover:text-ink">
+                    Shop
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li className="text-ink">{title}</li>
+              </ol>
+            </nav>
+
+            <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div>
+                <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[38px]">
+                  {title}
+                </h1>
+                <p className="mt-1.5 max-w-2xl text-[14px] text-ink-muted">
+                  {description ??
+                    "Development demo catalogue with neutral placeholder frames and sample INR pricing until verified store inventory is supplied."}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-mono text-[12px] text-ink-muted tabular-nums">
+                  {filteredProducts.length}{" "}
+                  {filteredProducts.length === 1 ? "pair" : "pairs"}
+                </span>
+
+                <div className="hidden items-center gap-2 lg:flex">
+                  <label
+                    htmlFor="catalogue-sort"
+                    className="text-[12.5px] text-ink-muted"
+                  >
+                    Sort:
+                  </label>
+                  <select
+                    id="catalogue-sort"
+                    value={sortBy}
+                    onChange={(e) => {
+                      setSortBy(e.target.value as SortOption);
+                      setCurrentPage(1);
+                    }}
+                    className="h-9 rounded-full bg-[#F5F5F5] px-4 text-[13px] font-medium text-ink focus:outline-none"
+                  >
+                    {SORT_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Holy Kickss VIEW AS density switcher */}
+                <div
+                  role="group"
+                  aria-label="View as grid layout"
+                  className="inline-flex items-center overflow-hidden rounded-full bg-[#F5F5F5] p-0.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDensity("3col");
+                      setCurrentPage(1);
+                    }}
+                    aria-label="3-column grid"
+                    aria-pressed={density === "3col"}
+                    className={`inline-flex h-9 w-9 items-center justify-center transition-colors ${
+                      density === "3col"
+                        ? "bg-dark text-white"
+                        : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    <Columns3 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDensity("4col");
+                      setCurrentPage(1);
+                    }}
+                    aria-label="4-column grid"
+                    aria-pressed={density === "4col"}
+                    className={`hidden h-9 w-9 items-center justify-center transition-colors xl:inline-flex ${
+                      density === "4col"
+                        ? "bg-dark text-white"
+                        : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    <Columns4 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDensity("compact");
+                      setCurrentPage(1);
+                    }}
+                    aria-label="Compact overview grid"
+                    aria-pressed={density === "compact"}
+                    className={`inline-flex h-9 w-9 items-center justify-center transition-colors ${
+                      density === "compact"
+                        ? "bg-dark text-white"
+                        : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    <Grid3x3 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Active removable filter chips */}
+          {activeFilterCount > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {filters.query.trim() && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFilters((prev) => ({ ...prev, query: "" }))
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F5] px-3 py-1 text-[12px] font-medium text-ink hover:bg-[#EAEAEA]"
+                >
+                  <span>&ldquo;{filters.query.trim()}&rdquo;</span>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              )}
+              {filters.categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => toggleCategory(cat)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F5] px-3 py-1 text-[12px] font-medium text-ink hover:bg-[#EAEAEA]"
+                >
+                  <span>{CATEGORY_LABELS[cat]}</span>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              ))}
+              {filters.brands.map((brand) => (
+                <button
+                  key={brand}
+                  type="button"
+                  onClick={() => toggleBrand(brand)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F5] px-3 py-1 text-[12px] font-medium text-ink hover:bg-[#EAEAEA]"
+                >
+                  <span>{brand}</span>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              ))}
+              {filters.sizes.map((sz) => (
+                <button
+                  key={sz}
+                  type="button"
+                  onClick={() => toggleSize(sz)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F5] px-3 py-1 text-[12px] font-medium text-ink hover:bg-[#EAEAEA]"
+                >
+                  <span>UK {sz}</span>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              ))}
+              {filters.maxPrice < MAX_PRICE_INR && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFilters((prev) => ({
+                      ...prev,
+                      maxPrice: MAX_PRICE_INR,
+                    }))
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F5] px-3 py-1 text-[12px] font-medium text-ink hover:bg-[#EAEAEA]"
+                >
+                  <span>Up to {formatInrPrice(filters.maxPrice)}</span>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              )}
+              {filters.inStockOnly && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFilters((prev) => ({ ...prev, inStockOnly: false }))
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F5] px-3 py-1 text-[12px] font-medium text-ink hover:bg-[#EAEAEA]"
+                >
+                  <span>In stock</span>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="ml-1 text-[12px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+              >
+                Reset all
+              </button>
+            </div>
+          )}
+
+          <div className="mt-8 flex items-start gap-9">
+            <aside
+              aria-label="Catalogue filters"
+              className="hidden w-[240px] shrink-0 lg:sticky lg:top-20 lg:block"
+            >
+              {filterSidebarElement}
+            </aside>
+
+            <div className="min-w-0 flex-1">
+              <ProductGrid
+                products={paginatedProducts}
+                onResetFilters={resetAllFilters}
+                density={density}
+              />
+              <Pagination
+                currentPage={safePage}
+                totalPages={totalPages}
+                onPageChange={(page) => {
+                  setCurrentPage(page);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              />
+            </div>
+          </div>
+        </Container>
+      </div>
+
+      {/* Mobile fixed bottom 50/50 Sort | Filter action bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 grid h-14 grid-cols-2 bg-white shadow-[0_-8px_24px_rgba(10,10,10,0.06)] lg:hidden">
+        <button
+          type="button"
+          onClick={() => setIsMobileSortOpen(true)}
+          className="flex items-center justify-center gap-2 text-[13px] font-semibold text-ink"
         >
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link href="/" className="hover:text-ink">
-                HOME
-              </Link>
-            </li>
-            <li aria-hidden="true">›</li>
-            <li>
-              <Link href="/shop" className="hover:text-ink">
-                SHOP
-              </Link>
-            </li>
-            <li aria-hidden="true">›</li>
-            <li className="text-ink">{title.toUpperCase()}</li>
-          </ol>
-        </nav>
+          <ArrowUpDown className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+          <span>Sort</span>
+        </button>
 
-        {/* Header + Sort + Grid Density row */}
-        <div className="mt-4 flex flex-col justify-between gap-4 border-b border-black/15 pb-5 sm:flex-row sm:items-end">
-          <div>
-            <h1 className="font-heading text-[28px] font-black uppercase tracking-[-0.03em] text-ink md:text-[36px]">
-              {title}
-            </h1>
-            {description && (
-              <p className="mt-1 max-w-2xl text-[12.5px] text-ink-muted">
-                {description}
-              </p>
-            )}
-          </div>
+        <button
+          type="button"
+          onClick={() => setIsMobileFilterOpen(true)}
+          className="flex items-center justify-center gap-2 text-[13px] font-semibold text-ink"
+        >
+          <SlidersHorizontal
+            className="h-4 w-4 text-ink-muted"
+            aria-hidden="true"
+          />
+          <span>
+            Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+          </span>
+        </button>
+      </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-subtle tabular-nums">
-              {filteredProducts.length} ITEMS
-            </span>
-
-            <div className="hidden items-center gap-2 sm:flex">
-              <label
-                htmlFor="catalogue-sort"
-                className="text-[11px] font-bold uppercase tracking-[0.06em] text-ink-muted"
+      {/* Mobile Sort Slide-Up Sheet */}
+      {isMobileSortOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sort sneakers"
+          onClick={() => setIsMobileSortOpen(false)}
+          className="fixed inset-0 z-[70] flex items-end bg-dark/45 lg:hidden"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="ck-bottom-sheet w-full bg-white px-5 pb-6 pt-5 shadow-[0_-16px_48px_rgba(10,10,10,0.16)]"
+          >
+            <div className="flex items-center justify-between pb-4">
+              <span className="text-[15px] font-semibold text-ink">
+                Sort Sneakers
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsMobileSortOpen(false)}
+                aria-label="Close sort sheet"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F5] text-ink"
               >
-                SORT:
-              </label>
-              <select
-                id="catalogue-sort"
-                value={sortBy}
-                onChange={(e) => {
-                  setSortBy(e.target.value as SortOption);
-                  setCurrentPage(1);
-                }}
-                className="h-8 rounded-[4px] border border-black/20 bg-white px-2.5 text-[11px] font-bold uppercase tracking-[0.05em] text-ink focus:border-ink focus:outline-none"
-              >
-                <option value="newest">Newest</option>
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
 
-            {/* Dankies Default vs Zoom-out Overview density switcher */}
-            <div
-              role="group"
-              aria-label="Grid density view"
-              className="inline-flex items-center border border-black/20 bg-white"
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setDensity("default");
-                  setCurrentPage(1);
-                }}
-                aria-label="Default studio grid"
-                aria-pressed={density === "default"}
-                className={`inline-flex h-8 w-8 items-center justify-center transition-colors duration-150 ${
-                  density === "default"
-                    ? "bg-dark text-white"
-                    : "text-ink-muted hover:text-ink"
-                }`}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setDensity("overview");
-                  setCurrentPage(1);
-                }}
-                aria-label="Compact overview grid"
-                aria-pressed={density === "overview"}
-                className={`inline-flex h-8 w-8 items-center justify-center transition-colors duration-150 ${
-                  density === "overview"
-                    ? "bg-dark text-white"
-                    : "text-ink-muted hover:text-ink"
-                }`}
-              >
-                <Grid3x3 className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+            <div className="mt-3 space-y-2">
+              {SORT_OPTIONS.map((opt) => {
+                const active = sortBy === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setSortBy(opt.value);
+                      setCurrentPage(1);
+                      setIsMobileSortOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between rounded-full px-4 py-3 text-[13.5px] font-medium transition-colors ${
+                      active
+                        ? "bg-dark text-white"
+                        : "bg-[#F6F6F6] text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    {active && (
+                      <Check
+                        className="h-4 w-4 text-ink"
+                        strokeWidth={2.2}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
-
-        {/* Mobile Filters / Sort bar */}
-        <div className="grid grid-cols-2 divide-x divide-black/15 border-b border-black/15 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setIsMobileFilterOpen(true)}
-            className="flex h-11 items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-ink"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              FILTERS{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
-            </span>
-          </button>
-
-          <div className="flex h-11 items-center justify-center gap-1.5 px-2">
-            <ArrowUpDown className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-            <label htmlFor="mobile-catalogue-sort" className="sr-only">
-              Sort sneakers
-            </label>
-            <select
-              id="mobile-catalogue-sort"
-              value={sortBy}
-              onChange={(e) => {
-                setSortBy(e.target.value as SortOption);
-                setCurrentPage(1);
-              }}
-              className="bg-transparent text-[11px] font-bold uppercase tracking-[0.06em] text-ink focus:outline-none"
-            >
-              <option value="newest">SORT: NEWEST</option>
-              <option value="featured">SORT: FEATURED</option>
-              <option value="price-asc">PRICE: LOW–HIGH</option>
-              <option value="price-desc">PRICE: HIGH–LOW</option>
-            </select>
-          </div>
-        </div>
-
-        <p className="mt-3 text-[11px] uppercase tracking-[0.06em] text-ink-subtle">
-          DEVELOPMENT DEMO CATALOGUE — PLACEHOLDER GRAPHICS &amp; SAMPLE INR
-          PRICES UNTIL VERIFIED INVENTORY IS SUPPLIED.
-        </p>
-
-        <div className="mt-6 flex items-start gap-8">
-          <aside
-            aria-label="Catalogue filters"
-            className="hidden w-[220px] shrink-0 lg:block"
-          >
-            {filterSidebarElement}
-          </aside>
-
-          <div className="min-w-0 flex-1">
-            <ProductGrid
-              products={paginatedProducts}
-              onResetFilters={resetAllFilters}
-              density={density}
-            />
-            <Pagination
-              currentPage={safePage}
-              totalPages={totalPages}
-              onPageChange={(page) => {
-                setCurrentPage(page);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-            />
-          </div>
-        </div>
-      </Container>
+      )}
 
       <MobileFilterSheet
         isOpen={isMobileFilterOpen}
@@ -446,6 +632,6 @@ function CatalogueShellInner({
       >
         {filterSidebarElement}
       </MobileFilterSheet>
-    </div>
+    </>
   );
 }

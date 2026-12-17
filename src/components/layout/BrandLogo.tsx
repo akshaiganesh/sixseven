@@ -2,20 +2,40 @@ import Link from "next/link";
 
 interface BrandLogoProps {
   tone?: "dark" | "light";
+  size?: "sm" | "md" | "lg";
+  className?: string;
 }
 
-export function BrandLogo({ tone = "dark" }: BrandLogoProps) {
+const SIZE_CLASSES: Record<NonNullable<BrandLogoProps["size"]>, string> = {
+  sm: "text-[20px]",
+  md: "text-[24px] sm:text-[26px]",
+  lg: "text-[34px] sm:text-[42px]",
+};
+
+/**
+ * Bold upright geometric sans-serif DANKIES wordmark.
+ */
+export function BrandLogo({
+  tone = "dark",
+  size = "md",
+  className = "",
+}: BrandLogoProps) {
   const colorClass = tone === "light" ? "text-white" : "text-ink";
 
   return (
     <Link
       href="/"
-      aria-label="CHIC KICKS Home"
-      className={`inline-flex items-start font-heading text-[20px] font-black italic uppercase leading-none tracking-[-0.045em] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:text-[23px] ${colorClass}`}
+      aria-label="DANKIES Home"
+      className={`group inline-flex items-baseline select-none whitespace-nowrap leading-none focus-visible:outline-2 focus-visible:outline-offset-4 ${
+        tone === "light"
+          ? "focus-visible:outline-white"
+          : "focus-visible:outline-ink"
+      } ${className}`}
     >
-      <span className="inline-block scale-x-[1.06] origin-left">CHICKICKS</span>
-      <span className="ml-1 text-[9px] font-bold not-italic leading-none tracking-normal">
-        ®
+      <span
+        className={`font-wordmark font-black uppercase tracking-[-0.045em] transition-opacity duration-200 group-hover:opacity-75 ${SIZE_CLASSES[size]} ${colorClass}`}
+      >
+        DANKIES
       </span>
     </Link>
   );

@@ -3,17 +3,18 @@
  *
  * This file contains temporary placeholder sneaker entries for frontend
  * layout, filtering, sorting, cart, and WhatsApp enquiry testing.
- * These entries do NOT represent actual CHIC KICKS store inventory or live stock.
+ * These entries do NOT represent actual DANKIES store inventory or live stock.
  * Replace this module with real store inventory / Supabase queries later.
  */
 
 export type SneakerCategory = "basketball" | "lifestyle" | "running" | "classics";
 
 export type SneakerBrand =
-  | "Nike"
-  | "Jordan"
-  | "Adidas"
   | "New Balance"
+  | "Nike"
+  | "Converse"
+  | "Adidas"
+  | "Jordan"
   | "ASICS"
   | "Vans";
 
@@ -37,6 +38,9 @@ export interface SneakerProduct {
   colourway: string;
   sku: string;
   description: string;
+  image?: string;
+  galleryImages?: string[];
+  imageObjectPosition?: string;
   isDemoData: true;
 }
 
@@ -44,6 +48,8 @@ export interface CollectionItem {
   slug: string;
   title: string;
   description: string;
+  image?: string;
+  imageObjectPosition?: string;
   isDemoData: true;
 }
 
@@ -52,21 +58,27 @@ export const DEMO_COLLECTIONS: CollectionItem[] = [
     slug: "court-essentials",
     title: "Court Essentials",
     description:
-      "Demo collection showcasing basketball silhouettes and court-inspired pairs.",
+      "Hardwood icons, high-top leather silhouettes, and skate-tested low-tops.",
+    image: "/images/curated/aj1-high-chicago.webp",
+    imageObjectPosition: "50% 45%",
     isDemoData: true,
   },
   {
     slug: "daily-rotation",
     title: "Daily Rotation",
     description:
-      "Demo collection featuring versatile everyday lifestyle sneakers.",
+      "Versatile everyday pairs across Converse, Nike, Adidas, and Jordan.",
+    image: "/images/curated/aj1-low-mocha.webp",
+    imageObjectPosition: "50% 54%",
     isDemoData: true,
   },
   {
     slug: "archival-runners",
     title: "Archival Runners",
     description:
-      "Demo collection highlighting technical runners and heritage classics.",
+      "Metallic Y2K technical runners and cushioned mesh silhouettes.",
+    image: "/images/hero/nb-2000-profile.jpg",
+    imageObjectPosition: "50% 50%",
     isDemoData: true,
   },
 ];
@@ -74,97 +86,182 @@ export const DEMO_COLLECTIONS: CollectionItem[] = [
 export const ALL_UK_SIZES = [6, 7, 8, 9, 10, 11, 12] as const;
 
 export const ALL_BRANDS: SneakerBrand[] = [
-  "Nike",
-  "Jordan",
-  "Adidas",
   "New Balance",
+  "Nike",
+  "Converse",
+  "Adidas",
+  "Jordan",
   "ASICS",
   "Vans",
 ];
 
 export const COLOUR_SWATCHES: {
-  key: SneakerColour;
+  value: SneakerColour;
   label: string;
   hex: string;
-  bordered?: boolean;
 }[] = [
-  { key: "black", label: "Black", hex: "#0A0A0A" },
-  { key: "white", label: "White", hex: "#FFFFFF", bordered: true },
-  { key: "grey", label: "Grey", hex: "#9CA3AF" },
-  { key: "red", label: "Red", hex: "#E10502" },
-  { key: "yellow", label: "Yellow", hex: "#FACC15" },
+  { value: "black", label: "Black", hex: "#0A0A0A" },
+  { value: "white", label: "White", hex: "#FFFFFF" },
+  { value: "grey", label: "Grey", hex: "#9CA3AF" },
+  { value: "red", label: "Red", hex: "#E10502" },
+  { value: "yellow", label: "Cream / Volt", hex: "#E5C158" },
 ];
 
 export const DEMO_SNEAKERS: SneakerProduct[] = [
   {
+    id: "demo-14",
+    slug: "new-balance-abzorb-2000",
+    name: "New Balance ABZORB 2000 Silver Metallic",
+    shortTitle: "NB ABZORB 2000",
+    subtitle: "Silver Metallic",
+    brand: "New Balance",
+    category: "running",
+    collectionSlugs: ["archival-runners", "daily-rotation"],
+    priceInr: 16999,
+    sizesUk: [6, 7, 8, 9, 10, 11],
+    colour: "grey",
+    inStock: true,
+    isNewArrival: true,
+    isTopSeller: true,
+    colourway: "Silver Metallic / Castlerock Grey",
+    sku: "DEMO-NB-014",
+    description:
+      "Development demo entry. Sculpted Y2K technical runner in metallic synthetic overlays, open mesh panels, and segmented full-length cushioning.",
+    image: "/images/hero/nb-2000-pair.jpg",
+    galleryImages: [
+      "/images/hero/nb-2000-pair.jpg",
+      "/images/hero/nb-2000-profile.jpg",
+      "/images/hero/nb-2000-front.jpg",
+    ],
+    imageObjectPosition: "50% 48%",
+    isDemoData: true,
+  },
+  {
+    id: "demo-13",
+    slug: "converse-chuck-70-high-black",
+    name: "Converse Chuck 70 High Black",
+    shortTitle: "Converse Chuck 70",
+    subtitle: "Core Black",
+    brand: "Converse",
+    category: "classics",
+    collectionSlugs: ["daily-rotation", "court-essentials"],
+    priceInr: 6499,
+    sizesUk: [6, 7, 8, 9, 10, 11, 12],
+    colour: "black",
+    inStock: true,
+    isNewArrival: true,
+    isTopSeller: true,
+    colourway: "Black / Egret / Vintage White",
+    sku: "DEMO-CV-013",
+    description:
+      "Development demo entry. Heavyweight canvas high-top with glossy foxing tape, winged tongue stitching, and cushioned OrthoLite footbed.",
+    image: "/images/curated/converse-chuck-high.webp",
+    galleryImages: ["/images/curated/converse-chuck-high.webp"],
+    imageObjectPosition: "50% 62%",
+    isDemoData: true,
+  },
+  {
+    id: "demo-15",
+    slug: "nike-p-6000-metallic-silver",
+    name: "Nike P-6000 Metallic Silver",
+    shortTitle: "Nike P-6000",
+    subtitle: "Metallic Silver",
+    brand: "Nike",
+    category: "running",
+    collectionSlugs: ["archival-runners", "daily-rotation"],
+    priceInr: 9999,
+    sizesUk: [6, 7, 8, 9, 10, 11],
+    colour: "grey",
+    inStock: true,
+    isNewArrival: true,
+    isTopSeller: true,
+    colourway: "Metallic Silver / Sail / Black",
+    sku: "DEMO-NK-015",
+    description:
+      "Development demo entry. Breathable horizontal and vertical mesh cage construction inspired by early-2000s Pegasus runners.",
+    image: "/images/curated/nike-p6000-silver.webp",
+    galleryImages: ["/images/curated/nike-p6000-silver.webp"],
+    imageObjectPosition: "50% 66%",
+    isDemoData: true,
+  },
+  {
+    id: "demo-16",
+    slug: "air-jordan-1-low-reverse-mocha",
+    name: "Air Jordan 1 Low Reverse Mocha",
+    shortTitle: "AJ1 Low Mocha",
+    subtitle: "Sail / Mocha",
+    brand: "Jordan",
+    category: "lifestyle",
+    collectionSlugs: ["daily-rotation", "court-essentials"],
+    priceInr: 14999,
+    sizesUk: [7, 8, 9, 10, 11],
+    colour: "white",
+    inStock: true,
+    isNewArrival: true,
+    isTopSeller: true,
+    colourway: "Sail / Ridgerock / Cream",
+    sku: "DEMO-JD-016",
+    description:
+      "Development demo entry. Low-profile suede and tumbled leather construction with oversized reverse swoosh and aged cream midsole.",
+    image: "/images/curated/aj1-low-mocha.webp",
+    galleryImages: ["/images/curated/aj1-low-mocha.webp"],
+    imageObjectPosition: "50% 54%",
+    isDemoData: true,
+  },
+  {
     id: "demo-01",
     slug: "air-jordan-1-chicago",
-    name: "Air Jordan 1 Chicago",
+    name: "Air Jordan 1 High Chicago",
     shortTitle: "Air Jordan 1",
     subtitle: "Chicago",
     brand: "Jordan",
     category: "basketball",
-    collectionSlugs: ["court-essentials", "daily-rotation"],
+    collectionSlugs: ["court-essentials"],
     priceInr: 7499,
     sizesUk: [6, 7, 8, 9, 10, 11, 12],
     colour: "red",
     inStock: true,
     isNewArrival: true,
-    isTopSeller: true,
+    isTopSeller: false,
     colourway: "Varsity Red / Black / White",
     sku: "DEMO-JD-001",
     description:
-      "The Air Jordan 1 Chicago is a timeless classic, known for its iconic colourway and legacy on and off the court.",
+      "Development demo entry. Classic high-top basketball silhouette with structured leather overlays and heritage court proportions.",
+    image: "/images/curated/aj1-high-chicago.webp",
+    galleryImages: ["/images/curated/aj1-high-chicago.webp"],
+    imageObjectPosition: "50% 45%",
     isDemoData: true,
   },
   {
     id: "demo-02",
-    slug: "nike-dunk-low-panda",
-    name: "Nike Dunk Low Panda",
+    slug: "nike-dunk-low-navy",
+    name: "Nike Dunk Low Midnight Navy",
     shortTitle: "Nike Dunk Low",
-    subtitle: "Panda",
+    subtitle: "Midnight Navy",
     brand: "Nike",
     category: "classics",
-    collectionSlugs: ["daily-rotation"],
+    collectionSlugs: ["daily-rotation", "court-essentials"],
     priceInr: 4999,
     sizesUk: [6, 7, 8, 9, 10, 11],
     colour: "black",
     inStock: true,
     isNewArrival: true,
-    isTopSeller: true,
-    colourway: "Black / White",
+    isTopSeller: false,
+    colourway: "Midnight Navy / Sail",
     sku: "DEMO-NK-002",
     description:
-      "Development demo entry. Low-top heritage hoops silhouette in monochrome black and white contrast panels.",
-    isDemoData: true,
-  },
-  {
-    id: "demo-03",
-    slug: "nike-air-force-1-white",
-    name: "Nike Air Force 1 White",
-    shortTitle: "Nike Air Force 1",
-    subtitle: "White",
-    brand: "Nike",
-    category: "classics",
-    collectionSlugs: ["daily-rotation"],
-    priceInr: 4299,
-    sizesUk: [6, 7, 8, 9, 10, 11, 12],
-    colour: "white",
-    inStock: true,
-    isNewArrival: false,
-    isTopSeller: true,
-    colourway: "Triple White",
-    sku: "DEMO-NK-003",
-    description:
-      "Development demo entry. Clean triple-white court classic with crisp stitched overlays and cupsole profile.",
+      "Development demo entry. Everyday low-top court silhouette with crisp navy leather overlays and padded collar.",
+    image: "/images/curated/nike-dunk-navy.webp",
+    galleryImages: ["/images/curated/nike-dunk-navy.webp"],
+    imageObjectPosition: "50% 56%",
     isDemoData: true,
   },
   {
     id: "demo-04",
     slug: "adidas-samba-og",
-    name: "Adidas Samba OG",
-    shortTitle: "Adidas Samba",
-    subtitle: "OG",
+    name: "Adidas Samba OG Black",
+    shortTitle: "Adidas Samba OG",
+    subtitle: "Black / Gum",
     brand: "Adidas",
     category: "classics",
     collectionSlugs: ["daily-rotation"],
@@ -172,33 +269,78 @@ export const DEMO_SNEAKERS: SneakerProduct[] = [
     sizesUk: [6, 7, 8, 9, 10, 11],
     colour: "black",
     inStock: true,
-    isNewArrival: true,
+    isNewArrival: false,
     isTopSeller: true,
-    colourway: "Core Black / Cloud White / Gum",
+    colourway: "Core Black / Footwear White / Gum",
     sku: "DEMO-AD-004",
     description:
-      "Development demo entry. Low-profile terrace icon featuring T-toe suede detailing and gum rubber outsole.",
+      "Development demo entry. Low-profile indoor football classic with suede T-toe overlay and gum rubber outsole.",
+    isDemoData: true,
+  },
+  {
+    id: "demo-07",
+    slug: "nike-sb-dunk-grey-gum",
+    name: "Nike SB Dunk Low Navy Gum",
+    shortTitle: "Nike SB Dunk",
+    subtitle: "Navy / Sail",
+    brand: "Nike",
+    category: "lifestyle",
+    collectionSlugs: ["daily-rotation"],
+    priceInr: 5499,
+    sizesUk: [7, 8, 9, 10, 11],
+    colour: "grey",
+    inStock: true,
+    isNewArrival: false,
+    isTopSeller: false,
+    colourway: "Deep Navy / Sail / Gum",
+    sku: "DEMO-NK-007",
+    description:
+      "Development demo entry. Skate-ready low-top with padded tongue, durable suede uppers, and grippy cupsole.",
+    image: "/images/curated/nike-sb-ollie.webp",
+    galleryImages: ["/images/curated/nike-sb-ollie.webp"],
+    imageObjectPosition: "50% 48%",
+    isDemoData: true,
+  },
+  {
+    id: "demo-03",
+    slug: "nike-air-force-1-white",
+    name: "Nike Air Force 1 '07 White",
+    shortTitle: "Air Force 1",
+    subtitle: "Triple White",
+    brand: "Nike",
+    category: "classics",
+    collectionSlugs: ["daily-rotation", "court-essentials"],
+    priceInr: 4299,
+    sizesUk: [6, 7, 8, 9, 10, 11, 12],
+    colour: "white",
+    inStock: true,
+    isNewArrival: false,
+    isTopSeller: false,
+    colourway: "White / White",
+    sku: "DEMO-NK-003",
+    description:
+      "Development demo entry. Clean triple-white leather court silhouette with perforated toe box and cupsole cushioning.",
     isDemoData: true,
   },
   {
     id: "demo-05",
     slug: "new-balance-550-grey",
-    name: "New Balance 550 Grey",
-    shortTitle: "New Balance 550",
-    subtitle: "Grey",
+    name: "New Balance 550 Sea Salt Grey",
+    shortTitle: "NB 550",
+    subtitle: "Sea Salt",
     brand: "New Balance",
     category: "lifestyle",
-    collectionSlugs: ["daily-rotation", "court-essentials"],
+    collectionSlugs: ["court-essentials", "daily-rotation"],
     priceInr: 5499,
     sizesUk: [7, 8, 9, 10, 11],
     colour: "grey",
     inStock: true,
-    isNewArrival: true,
+    isNewArrival: false,
     isTopSeller: false,
-    colourway: "White / Rain Cloud Grey",
+    colourway: "Sea Salt / Neutral Grey",
     sku: "DEMO-NB-005",
     description:
-      "Development demo entry. Late-80s basketball oxford silhouette reimagined in subtle white and grey panelling.",
+      "Development demo entry. Late-80s low-top basketball revival silhouette with perforated side panels and neutral leather accents.",
     isDemoData: true,
   },
   {
@@ -214,96 +356,36 @@ export const DEMO_SNEAKERS: SneakerProduct[] = [
     sizesUk: [7, 8, 9, 10, 11],
     colour: "yellow",
     inStock: true,
-    isNewArrival: true,
-    isTopSeller: false,
-    colourway: "Cream / Putty / Oatmeal",
-    sku: "DEMO-AS-006",
-    description:
-      "Development demo entry. Heritage mesh-and-suede runner pairing archival upper lines with modern Gel cushioning.",
-    isDemoData: true,
-  },
-  {
-    id: "demo-07",
-    slug: "nike-sb-dunk-grey-gum",
-    name: "Nike SB Dunk Grey Gum",
-    shortTitle: "Nike SB Dunk",
-    subtitle: "Grey Gum",
-    brand: "Nike",
-    category: "lifestyle",
-    collectionSlugs: ["daily-rotation"],
-    priceInr: 5499,
-    sizesUk: [7, 8, 9, 10, 11],
-    colour: "grey",
-    inStock: true,
     isNewArrival: false,
     isTopSeller: false,
-    colourway: "Wolf Grey / White / Gum",
-    sku: "DEMO-NK-007",
+    colourway: "Cream / Oyster Grey",
+    sku: "DEMO-AS-006",
     description:
-      "Development demo entry. Padded skate-ready dunk profile with neutral grey suede and classic gum outsole.",
+      "Development demo entry. Technical mesh and suede runner combining archival upper tooling with sculpted foam cushioning.",
     isDemoData: true,
   },
   {
     id: "demo-08",
-    slug: "air-jordan-4-bred",
-    name: "Air Jordan 4 Bred",
-    shortTitle: "Air Jordan 4",
-    subtitle: "Bred",
+    slug: "air-jordan-1-low-purple",
+    name: "Air Jordan 1 Low Court Purple",
+    shortTitle: "AJ1 Low Purple",
+    subtitle: "Court Purple",
     brand: "Jordan",
     category: "basketball",
     collectionSlugs: ["court-essentials"],
-    priceInr: 8999,
+    priceInr: 7999,
     sizesUk: [7, 8, 9, 10, 11, 12],
-    colour: "black",
-    inStock: true,
-    isNewArrival: true,
-    isTopSeller: false,
-    colourway: "Black / Fire Red / Cement Grey",
-    sku: "DEMO-JD-008",
-    description:
-      "Development demo entry. Mid-cut court icon with moulded support wings, netted quarter panels, and crimson hits.",
-    isDemoData: true,
-  },
-  {
-    id: "demo-09",
-    slug: "new-balance-327-black",
-    name: "New Balance 327 Black",
-    shortTitle: "New Balance 327",
-    subtitle: "Black",
-    brand: "New Balance",
-    category: "running",
-    collectionSlugs: ["archival-runners", "daily-rotation"],
-    priceInr: 5999,
-    sizesUk: [6, 7, 8, 9, 10],
     colour: "black",
     inStock: true,
     isNewArrival: false,
     isTopSeller: false,
-    colourway: "Black / Sea Salt",
-    sku: "DEMO-NB-009",
+    colourway: "Court Purple / Black / White",
+    sku: "DEMO-JD-008",
     description:
-      "Development demo entry. 70s-inspired flared wedge silhouette with oversized N branding and lugged heel wrap.",
-    isDemoData: true,
-  },
-  {
-    id: "demo-10",
-    slug: "nike-ja-3-volt",
-    name: "Nike Ja 3 Volt",
-    shortTitle: "Nike Ja 3",
-    subtitle: "Volt",
-    brand: "Nike",
-    category: "basketball",
-    collectionSlugs: ["court-essentials"],
-    priceInr: 6499,
-    sizesUk: [8, 9, 10, 11],
-    colour: "yellow",
-    inStock: true,
-    isNewArrival: true,
-    isTopSeller: false,
-    colourway: "Volt / Crimson / Black",
-    sku: "DEMO-NK-010",
-    description:
-      "Development demo entry. Lightweight court-first runner engineered for quick lateral cuts and responsive containment.",
+      "Development demo entry. Smooth leather low-top court silhouette with contrast purple heel panel and crisp black overlays.",
+    image: "/images/curated/aj1-low-purple.webp",
+    galleryImages: ["/images/curated/aj1-low-purple.webp"],
+    imageObjectPosition: "45% 58%",
     isDemoData: true,
   },
   {
@@ -311,7 +393,7 @@ export const DEMO_SNEAKERS: SneakerProduct[] = [
     slug: "vans-old-skool-black",
     name: "Vans Old Skool Black",
     shortTitle: "Vans Old Skool",
-    subtitle: "Black White",
+    subtitle: "Black / White",
     brand: "Vans",
     category: "classics",
     collectionSlugs: ["daily-rotation"],

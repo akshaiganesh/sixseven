@@ -48,10 +48,14 @@ interface StoreContextValue {
   totalCartCount: number;
   subtotalInr: number;
   wishlistSlugs: string[];
+  recentlyViewedSlugs: string[];
   lastEnquiry: WhatsAppEnquiry | null;
   cartDrawerOpen: boolean;
   openCartDrawer: () => void;
   closeCartDrawer: () => void;
+  quickViewSlug: string | null;
+  openQuickView: (slug: string) => void;
+  closeQuickView: () => void;
   cartBumpSeq: number;
   triggerCartBump: () => void;
   addToCart: (slug: string, sizeUk: number, quantity?: number) => void;
@@ -60,16 +64,18 @@ interface StoreContextValue {
   clearCart: () => void;
   toggleWishlist: (slug: string) => void;
   isWishlisted: (slug: string) => boolean;
+  recordRecentlyViewed: (slug: string) => void;
   prepareWhatsAppEnquiry: (items: EnquiryItem[]) => WhatsAppEnquiry;
 }
 
-const CART_STORAGE_KEY = "chickicks_cart_v1";
-const WISHLIST_STORAGE_KEY = "chickicks_wishlist_v1";
-const ENQUIRY_STORAGE_KEY = "chickicks_enquiry_v1";
+const CART_STORAGE_KEY = "dankies_cart_v1";
+const WISHLIST_STORAGE_KEY = "dankies_wishlist_v1";
+const RECENT_STORAGE_KEY = "dankies_recent_v1";
+const ENQUIRY_STORAGE_KEY = "dankies_enquiry_v1";
 
 const INITIAL_DEMO_CART: CartItem[] = [
-  { slug: "air-jordan-1-chicago", sizeUk: 8, quantity: 1 },
-  { slug: "nike-dunk-low-panda", sizeUk: 9, quantity: 1 },
+  { slug: "new-balance-abzorb-2000", sizeUk: 8, quantity: 1 },
+  { slug: "converse-chuck-70-high-black", sizeUk: 9, quantity: 1 },
 ];
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -94,7 +100,7 @@ export function buildWhatsAppMessage(items: EnquiryItem[]): string {
     0,
   );
   return [
-    "Hello CHIC KICKS, I would like to enquire about ordering:",
+    "Hello DANKIES, I would like to enquire about ordering:",
     ...lines,
     `Estimated Total: ${formatInrPrice(total)}`,
     "(Note: Demo website preview enquiry)",
@@ -105,12 +111,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [wishlistSlugs, setWishlistSlugs] = useState<string[]>([]);
+  const [recentlyViewedSlugs, setRecentlyViewedSlugs] = useState<string[]>([]);
   const [lastEnquiry, setLastEnquiry] = useState<WhatsAppEnquiry | null>(null);
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
+  const [quickViewSlug, setQuickViewSlug] = useState<string | null>(null);
   const [cartBumpSeq, setCartBumpSeq] = useState(0);
 
   const openCartDrawer = useCallback(() => setCartDrawerOpen(true), []);
   const closeCartDrawer = useCallback(() => setCartDrawerOpen(false), []);
+  const openQuickView = useCallback((slug: string) => setQuickViewSlug(slug), []);
+  const closeQuickView = useCallback(() => setQuickViewSlug(null), []);
   const triggerCartBump = useCallback(
     () => setCartBumpSeq((prev) => prev + 1),
     [],
@@ -135,6 +145,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           const parsed = JSON.parse(savedWishlist);
           if (Array.isArray(parsed)) {
             setWishlistSlugs(parsed);
+          }
+        }
+
+        const savedRecent = localStorage.getItem(RECENT_STORAGE_KEY);
+        if (savedRecent) {
+          const parsed = JSON.parse(savedRecent);
+          if (Array.isArray(parsed)) {
+            setRecentlyViewedSlugs(parsed);
           }
         }
 
@@ -245,6 +263,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [wishlistSlugs],
   );
 
+  const recordRecentlyViewed = useCallback((slug: string) => {
+    setRecentlyViewedSlugs((prev) => {
+      const filtered = prev.filter((s) => s !== slug);
+      const next = [slug, ...filtered].slice(0, 6);
+      try {
+        localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+
   const prepareWhatsAppEnquiry = useCallback((items: EnquiryItem[]) => {
     const totalInr = items.reduce(
       (sum, entry) => sum + entry.priceInr * entry.quantity,
@@ -295,10 +326,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     totalCartCount,
     subtotalInr,
     wishlistSlugs,
+    recentlyViewedSlugs,
     lastEnquiry,
     cartDrawerOpen,
     openCartDrawer,
     closeCartDrawer,
+    quickViewSlug,
+    openQuickView,
+    closeQuickView,
     cartBumpSeq,
     triggerCartBump,
     addToCart,
@@ -307,6 +342,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     clearCart,
     toggleWishlist,
     isWishlisted,
+    recordRecentlyViewed,
     prepareWhatsAppEnquiry,
   };
 

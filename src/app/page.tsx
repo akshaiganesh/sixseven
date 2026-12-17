@@ -1,21 +1,19 @@
-import { HomeHeroShowcase } from "@/components/home/HomeHeroShowcase";
-import { CategoryStripSection } from "@/components/home/CategoryStripSection";
-import { NewInGridSection } from "@/components/home/NewInGridSection";
-import { EditorialLookbookSection } from "@/components/home/EditorialLookbookSection";
-import { StoreFaqSection } from "@/components/home/StoreFaqSection";
-import { MonochromeMarquee } from "@/components/home/MonochromeMarquee";
+import { DankiesHeroSection } from "@/components/home/DankiesHeroSection";
+import { MultiBrandStripSection } from "@/components/home/MultiBrandStripSection";
+import { FeaturedRotationSection } from "@/components/home/FeaturedRotationSection";
+import { NewArrivalsSection } from "@/components/home/NewArrivalsSection";
+import { CollectionsEditorialSection } from "@/components/home/CollectionsEditorialSection";
+import { PopularConciergeSection } from "@/components/home/PopularConciergeSection";
 
 export default function HomePage() {
   return (
     <>
-      <HomeHeroShowcase />
-      <div className="relative z-10 bg-bg">
-        <CategoryStripSection />
-        <NewInGridSection />
-        <EditorialLookbookSection />
-        <StoreFaqSection />
-        <MonochromeMarquee />
-      </div>
+      <DankiesHeroSection />
+      <MultiBrandStripSection />
+      <FeaturedRotationSection />
+      <NewArrivalsSection />
+      <CollectionsEditorialSection />
+      <PopularConciergeSection />
     </>
   );
 }
